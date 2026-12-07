@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "跳到正文"
-
 [backToTop]
 other = "回到顶部"
 
@@ -46,18 +43,6 @@ other = "选择语言"
 
 [switchTheme]
 other = "切换主题"
-
-[themeAuto]
-other = "跟随系统"
-
-[themeLight]
-other = "浅色"
-
-[themeDark]
-other = "深色"
-
-[menu]
-other = "菜单"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -80,30 +65,6 @@ other = "zh-CN"
 
 [walineLang]
 other = "zh-CN"
-
-[twikooLang]
-other = "zh-CN"
-
-[mastodonPrompt]
-other = "使用 Mastodon 或其他联邦宇宙账号回复{{ .Post }}即可发表评论。"
-
-[mastodonPost]
-other = "这条嘟文"
-
-[mastodonLoading]
-other = "正在加载评论…"
-
-[mastodonEmpty]
-other = "还没有评论。"
-
-[mastodonError]
-other = "评论加载失败。"
-
-[mastodonSensitive]
-other = "敏感内容"
-
-[mastodonAttachment]
-other = "附件"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +83,17 @@ other = "取消"
 [noResultsFound]
 other = "没有找到结果"
 
-[searchResults]
-other = "搜索结果"
+[lunrLanguageCode]
+other = "zh"
 
-[searchSlashShortcut]
-other = "按 / 键打开搜索"
+[lunrLanguageLib]
+other = "lib/lunr/lunr.zh.js"
+
+[lunrSegmentitLib]
+other = "lib/lunr/lunr.segmentit.js"
 
 [copyToClipboard]
 other = "复制到剪贴板"
-
-[codeLineNumbers]
-other = "行号"
-
-[codeWrap]
-other = "自动换行"
 
 [cookieconsentMessage]
 other = "本网站使用 Cookies 来改善您的浏览体验."
@@ -145,15 +103,6 @@ other = "同意"
 
 [cookieconsentLink]
 other = "了解更多"
-
-[zoomIn]
-other = "放大"
-
-[zoomOut]
-other = "缩小"
-
-[resetZoom]
-other = "重置缩放"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -180,9 +129,6 @@ other = "预计阅读 {{ .Count }} 分钟"
 [views]
 other = "次阅读"
 
-[comments]
-other = "条评论"
-
 [author]
 other = "作者"
 
@@ -192,23 +138,14 @@ other = "更新于 {{ .Date }}"
 [readMarkdown]
 other = "阅读原始文档"
 
-[originallyPublishedAt]
-other = "原文发布于 {{ .Link }}"
-
 [back]
 other = "返回"
 
 [home]
 other = "主页"
 
-[pages]
-other = "页面"
-
 [readMore]
 other = "阅读全文"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}：{{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -273,10 +210,3 @@ other = "删除"
 [deprecated]
 other = "弃用"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "已勾选"
-
-[taskUnchecked]
-other = "未勾选"

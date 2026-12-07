@@ -8,19 +8,21 @@
                 </div>
             {{- end -}}
 
-            {{- /* Hugo and LoveIt */ -}}
+            {{- /* Hugo and LoveIt, GithubPages and Github Repo */ -}}
             {{- if ne .Site.Params.footer.hugo false -}}
                 <div class="footer-line">
-                    {{- $hugo := printf `<a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo %v">Hugo</a>` hugo.Version -}}
-                    {{- $theme := printf `<a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt %v">%v LoveIt</a>` (.Scratch.Get "version") (dict "Class" "far fa-kiss-wink-heart" | partial "plugin/icon.html") -}}
-                    {{- dict "Hugo" $hugo "Theme" $theme | T "poweredBySome" | safeHTML }}
+                    {{- $hugo := printf `<a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo %v"><i class="fa-solid fa-gear" aria-hidden="true"></i>Hugo</a>` hugo.Version -}}
+                    {{- $theme := .Scratch.Get "version" | printf `<a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt %v"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i>LoveIt</a>` -}}
+                    {{- $githubPages := printf `<a href="https://pages.github.com/" target="_blank" rel="noopener noreffer" title="GitHub Pages"><i class="fab fa-github" aria-hidden="true"></i>Github Pages</a>` -}}
+                    {{- $githubRepo := printf `<a href="https://github.com/Noslepivy/The-Silksong-Speedrunning-Mega-Thread" target="_blank" rel="noopener noreffer" title="GitHub Repo"><i class="fab fa-github" aria-hidden="true"></i>SMT Repo</a>` -}}
+                    {{- dict "Hugo" $hugo "Theme" $theme "githubPages" $githubPages "githubRepo" $githubRepo | T "poweredBySome" | safeHTML }}
                 </div>
             {{- end -}}
 
-            <div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork">
+            <div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork">
                 {{- /* Copyright year */ -}}
                 {{- if ne .Site.Params.footer.copyright false -}}
-                    {{ dict "Class" "far fa-copyright" | partial "plugin/icon.html" }}
+                    <i class="far fa-copyright" aria-hidden="true"></i>
                     {{- with .Site.Params.footer.since -}}
                         <span itemprop="copyrightYear">
                             {{- if lt . now.Year }}{{ . }} - {{ end }}{{ now.Year -}}
@@ -32,7 +34,7 @@
 
                 {{- /* Author */ -}}
                 {{- if ne .Site.Params.footer.author false -}}
-                    <span class="author" itemprop="copyrightHolder">&nbsp;<a href="{{ with $.Site.Params.Author.link }}{{ partial "function/rel-url.html" . }}{{ else }}{{ $.Site.Home.RelPermalink }}{{ end }}" target="_blank">{{ .Site.Params.Author.name }}</a></span>
+                    <span class="author" itemprop="copyrightHolder">&nbsp;<a href="{{ $.Site.Params.Author.link | default .Site.Home.RelPermalink }}" target="_blank">{{ .Site.Params.Author.name }}</a></span>
                 {{- end -}}
 
                 {{- /* License */ -}}

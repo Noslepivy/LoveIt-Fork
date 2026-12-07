@@ -5,10 +5,10 @@
             <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}">
                 {{- with .Site.Params.header.title -}}
                     {{- with .logo -}}
-                        {{- dict "Src" . "Class" "logo" "Lazy" false "Widths" slice | partial "plugin/img.html" -}}
+                        {{- dict "Src" . "Class" "logo" | partial "plugin/img.html" -}}
                     {{- end -}}
                     {{- with .pre -}}
-                        <span class="header-title-pre">{{ partialCached "function/icons.html" (string .) (string .) | safeHTML }}</span>
+                        <span class="header-title-pre">{{ . | safeHTML }}</span>
                     {{- end -}}
                     {{- if .typeit -}}
                         {{- $id := dict "Content" .name "Scratch" $.Scratch | partial "function/id.html" -}}
@@ -18,7 +18,7 @@
                         {{- .name -}}
                     {{- end -}}
                     {{- with .post -}}
-                        <span class="header-title-post">{{ partialCached "function/icons.html" (string .) (string .) | safeHTML }}</span>
+                        <span class="header-title-post">{{ . | safeHTML }}</span>
                     {{- end -}}
                 {{- else -}}
                     {{- .Site.Title -}}
@@ -28,28 +28,63 @@
         <div class="menu">
             <div class="menu-inner">
                 {{- range .Site.Menus.main -}}
-                    {{- $url := .URL | relLangURL -}}
-                    {{- with .Page -}}
-                        {{- $url = .RelPermalink -}}
+                    {{- if .HasChildren -}}
+                        <div class="menu-dropdown{{ if $.HasMenuCurrent `main` . }} active{{ end }}">
+                            <span class="menu-item dropdown-toggle" tabindex="0" aria-haspopup="true">
+                                {{- .Pre | safeHTML }} {{ .Name }} {{ .Post | safeHTML -}}
+                                <i class="fas fa-angle-down dropdown-icon" aria-hidden="true"></i>
+                            </span>
+                            <ul class="dropdown-menu">
+                                {{- range .Children -}}
+                                    {{- $url := .URL | relLangURL -}}
+                                    {{- with .Page -}}
+                                        {{- $url = .RelPermalink -}}
+                                    {{- end -}}
+                                    <li>
+                                        <a class="dropdown-item{{ if $.IsMenuCurrent `main` . }} active{{ end }}" href="{{ $url }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreffer" target="_blank"{{ end }}>
+                                            {{- .Pre | safeHTML }} {{ .Name }} {{ .Post | safeHTML -}}
+                                        </a>
+                                    </li>
+                                {{- end -}}
+                            </ul>
+                        </div>
+                    {{- else if or .URL .Page -}}
+                        {{- $url := .URL | relLangURL -}}
+                        {{- with .Page -}}
+                            {{- $url = .RelPermalink -}}
+                        {{- end -}}
+                        <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}" href="{{ $url }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreffer" target="_blank"{{ end }}>
+                            {{- .Pre | safeHTML }} {{ .Name }} {{ .Post | safeHTML -}}
+                        </a>
+                    {{- else -}}
+                        <span class="menu-item">{{ .Pre | safeHTML }} {{ .Name }} {{ .Post | safeHTML }}</span>
                     {{- end -}}
-                    <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}" href="{{ $url }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end }}>
-                        {{- partialCached "function/icons.html" (string .Pre) (string .Pre) | safeHTML }} {{ .Name }} {{ partialCached "function/icons.html" (string .Post) (string .Post) | safeHTML -}}
-                    </a>
                 {{- end -}}
                 {{- if .Site.Menus.main -}}
                     <span class="menu-item delimiter"></span>
                 {{- end -}}
 
                 {{- if .Site.Params.search.enable -}}
-                    <button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="{{ T `search` }}" aria-label="{{ T `search` }}" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
-                        {{ dict "Class" "fas fa-search" | partial "plugin/icon.html" }}
-                    </button>
+                    <span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="{{ .Site.Params.search.placeholder | default (T `searchPlaceholder`) }}" id="search-input-desktop">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="{{ T `search` }}">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="{{ T `clear` }}">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span>
                 {{- end -}}
-                {{- partial "plugin/theme-switch.html" . -}}
+                <a href="javascript:void(0);" class="menu-item theme-switch" title="{{ T "switchTheme" }}">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                </a>
                 {{- if hugo.IsMultilingual -}}
-                <span class="menu-item language link-like" title="{{ T "selectLanguage" }}">
-                    {{ dict "Class" "fa fa-globe" | partial "plugin/icon.html" }}
-                    <select class="language-select" id="language-select-desktop" aria-label="{{ T "selectLanguage" }}" onchange="location = this.value;">
+                <a href="javascript:void(0);" class="menu-item language" title="{{ T "selectLanguage" }}">
+                    <i class="fa fa-globe" aria-hidden="true"></i>
+                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;">
                         {{- if eq .Kind "404" -}}
                             {{- /* https://github.com/dillonzq/LoveIt/issues/378 */ -}}
                             {{- range partial "function/sites.html" . -}}
@@ -66,7 +101,7 @@
                             {{- end -}}
                         {{- end -}}
                     </select>
-                </span>
+                </a>
             {{- end -}}
             </div>
         </div>
@@ -81,10 +116,10 @@
                 <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}">
                     {{- with .Site.Params.header.title -}}
                         {{- with .logo -}}
-                            {{- dict "Src" . "Class" "logo" "Lazy" false "Widths" slice | partial "plugin/img.html" -}}
+                            {{- dict "Src" . "Class" "logo" | partial "plugin/img.html" -}}
                         {{- end -}}
                         {{- with .pre -}}
-                            <span class="header-title-pre">{{ partialCached "function/icons.html" (string .) (string .) | safeHTML }}</span>
+                            <span class="header-title-pre">{{ . | safeHTML }}</span>
                         {{- end -}}
                         {{- if .typeit -}}
                             {{- $id := dict "Content" .name "Scratch" $.Scratch | partial "function/id.html" -}}
@@ -94,42 +129,78 @@
                             {{- .name -}}
                         {{- end -}}
                         {{- with .post -}}
-                            <span class="header-title-post">{{ partialCached "function/icons.html" (string .) (string .) | safeHTML }}</span>
+                            <span class="header-title-post">{{ . | safeHTML }}</span>
                         {{- end -}}
                     {{- else -}}
                         {{- .Site.Title -}}
                     {{- end -}}
                 </a>
             </div>
-            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="{{ T "menu" }}" aria-label="{{ T "menu" }}" aria-controls="menu-mobile" aria-expanded="false">
+            <div class="menu-toggle" id="menu-toggle-mobile">
                 <span></span><span></span><span></span>
-            </button>
+            </div>
         </div>
         <div class="menu" id="menu-mobile">
             {{- if .Site.Params.search.enable -}}
-                {{- /* Looks like the search field; opens the search dialog over this row. */ -}}
                 <div class="search-wrapper">
-                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
-                        <span class="search-icon">{{ dict "Class" "fas fa-search" | partial "plugin/icon.html" }}</span>
-                        <span class="search-placeholder">{{ .Site.Params.search.placeholder | default (T `searchPlaceholder`) }}</span>
-                    </button>
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="{{ .Site.Params.search.placeholder | default (T `searchPlaceholder`) }}" id="search-input-mobile">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="{{ T `search` }}">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="{{ T `clear` }}">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+                        {{ T `cancel` }}
+                    </a>
                 </div>
             {{- end -}}
             {{- $currentPage := . -}}
             {{- range .Site.Menus.main -}}
-                {{- $url := .URL | relLangURL -}}
-                {{- with .Page -}}
-                    {{- $url = .RelPermalink -}}
+                {{- if .HasChildren -}}
+                    <details class="menu-dropdown{{ if $currentPage.HasMenuCurrent `main` . }} active{{ end }}">
+                        <summary class="menu-item dropdown-toggle">
+                            {{- .Pre | safeHTML }} {{ .Name }} {{ .Post | safeHTML -}}
+                            <i class="fas fa-angle-down dropdown-icon" aria-hidden="true"></i>
+                        </summary>
+                        <ul class="dropdown-menu">
+                            {{- range .Children -}}
+                                {{- $url := .URL | relLangURL -}}
+                                {{- with .Page -}}
+                                    {{- $url = .RelPermalink -}}
+                                {{- end -}}
+                                <li>
+                                    <a class="menu-item dropdown-item{{ if $currentPage.IsMenuCurrent `main` . }} active{{ end }}" href="{{ $url }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreffer" target="_blank"{{ end }}>
+                                        {{- .Pre | safeHTML }} {{ .Name }} {{ .Post | safeHTML -}}
+                                    </a>
+                                </li>
+                            {{- end -}}
+                        </ul>
+                    </details>
+                {{- else if or .URL .Page -}}
+                    {{- $url := .URL | relLangURL -}}
+                    {{- with .Page -}}
+                        {{- $url = .RelPermalink -}}
+                    {{- end -}}
+                    <a class="menu-item" href="{{ $url }}" title="{{ .Title }}"{{ if (urls.Parse $url).Host }} rel="noopener noreffer" target="_blank"{{ end }}>
+                        {{- .Pre | safeHTML }}{{ .Name }}{{ .Post | safeHTML -}}
+                    </a>
+                {{- else -}}
+                    <span class="menu-item">{{ .Pre | safeHTML }}{{ .Name }}{{ .Post | safeHTML }}</span>
                 {{- end -}}
-                <a class="menu-item" href="{{ $url }}" title="{{ .Title }}"{{ if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end }}>
-                    {{- partialCached "function/icons.html" (string .Pre) (string .Pre) | safeHTML }}{{ .Name }}{{ partialCached "function/icons.html" (string .Post) (string .Post) | safeHTML -}}
-                </a>
             {{- end -}}
-            {{- partial "plugin/theme-switch.html" . -}}
+            <a href="javascript:void(0);" class="menu-item theme-switch" title="{{ T "switchTheme" }}">
+                <i class="fas fa-adjust" aria-hidden="true"></i>
+            </a>
             {{- if hugo.IsMultilingual -}}
-                <span class="menu-item language link-like" title="{{ T "selectLanguage" }}">
-                    {{ dict "Class" "fa fa-globe" | partial "plugin/icon.html" }}
-                    <select class="language-select" id="language-select-mobile" aria-label="{{ T "selectLanguage" }}" onchange="location = this.value;">
+                <a href="javascript:void(0);" class="menu-item" title="{{ T "selectLanguage" }}">
+                    <i class="fa fa-globe" aria-hidden="true"></i>
+                    <select class="language-select" onchange="location = this.value;">
                         {{- if eq .Kind "404" -}}
                             {{- /* https://github.com/dillonzq/LoveIt/issues/378 */ -}}
                             {{- range partial "function/sites.html" . -}}
@@ -146,12 +217,17 @@
                             {{- end -}}
                         {{- end -}}
                     </select>
-                </span>
+                </a>
             {{- end -}}
         </div>
     </div>
 </header>
 
 {{- if .Site.Params.search.enable -}}
-    {{- partial "search.html" . -}}
+    <div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div>
 {{- end -}}

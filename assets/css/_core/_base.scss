@@ -5,9 +5,12 @@ html {
   font-size: var(--global-font-size);
   line-height: var(--global-line-height);
   width:100%;
+  background-color: $global-background-color;
 
-  @media (prefers-reduced-motion: no-preference) {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+
+  &[theme=dark] {
+    background-color: $global-background-color-dark;
   }
 
   main [id] {
@@ -16,6 +19,11 @@ html {
 
   h1 {
     line-height: 125%;
+    margin: 2rem 0 0.5rem 0;
+  }
+
+  [theme=dark] h1 {
+    color: #ddd;
   }
 }
 
@@ -46,54 +54,20 @@ body {
   color: $global-font-color;
   @include overflow-wrap(break-word);
   scrollbar-color: auto;
+  transition: background-color 0.4s ease-out, color 0.4s ease-out;
 
-  &[theme=dark] {
+  &[theme=dark],
+  [theme=dark] & {
     color: $global-font-color-dark;
     background-color: $global-background-color-dark;
   }
 }
 
-/* Buttons that look like the surrounding links or icons */
-button.link-like,
-.menu-toggle {
-  -webkit-appearance: none;
-  appearance: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  cursor: pointer;
-}
-
-.menu-toggle {
-  color: inherit;
-}
-
-// Hidden on screen but kept in the accessibility tree and the element's text.
-.visually-hidden {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  margin: -1px !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  clip-path: inset(50%) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-
 @include link(true, true);
 
 @import "../_partial/mask";
+@import "../_partial/img";
 @import "../_partial/icon";
 @import "../_partial/details";
 @import "../_partial/fixed-button";
 @import "../_partial/cookieconsent";
-@import "../_partial/skip-link";
-@import "../_partial/search";
-@import "../_partial/motion";
-@import "../_partial/reduced-motion";

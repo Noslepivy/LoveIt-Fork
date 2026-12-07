@@ -20,7 +20,7 @@
 
     <article class="page single"{{ if partial "function/searchable.html" . }} data-pagefind-body{{ end }}>
         {{- /* Title */ -}}
-        <h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="{{ .Title }}">{{ .Title | emojify }}</h1>
+        <h1 class="single-title animate__animated animate__flipInX" data-pagefind-meta="title[data-title]" data-title="{{ .Title }}">{{ .Title | emojify }}</h1>
 
         {{- /* Subtitle */ -}}
         {{- with $params.subtitle -}}
@@ -30,14 +30,17 @@
         {{- /* Meta */ -}}
         <div class="post-meta" data-pagefind-ignore>
             <div class="post-meta-line">
+                {{- $author := $params.author | default .Site.Params.Author.name | default (T "author") -}}
+                {{- $authorLink := $params.authorlink | default .Site.Params.Author.link | default .Site.Home.RelPermalink -}}
                 <span class="post-author">
-                    {{- dict "Page" . "Params" $params "Lazy" false | partial "plugin/author.html" -}}
+                    {{- $options := dict "Class" "author" "Destination" $authorLink "Title" "Author" "Rel" "author" "Icon" (dict "Class" "fas fa-user-circle") "Content" $author -}}
+                    {{- partial "plugin/a.html" $options -}}
                 </span>
 
                 {{- $categories := slice -}}
                 {{- range .Params.categories -}}
                     {{- $category := partialCached "function/path.html" . . | printf "/categories/%v" | $.Site.GetPage -}}
-                    {{- $categories = $categories | append (printf `<a href="%v">%v%v</a>` $category.RelPermalink (dict "Class" "far fa-folder" | partial "plugin/icon.html") $category.Title) -}}
+                    {{- $categories = $categories | append (printf `<a href="%v"><i class="far fa-folder" aria-hidden="true"></i>%v</a>` $category.RelPermalink $category.Title) -}}
                 {{- end -}}
                 {{- with delimit $categories "&nbsp;" -}}
                     &nbsp;<span class="post-category">
@@ -47,64 +50,28 @@
             </div>
             <div class="post-meta-line">
                 {{- with .Site.Params.dateformat | default "2006-01-02" | .PublishDate.Format -}}
-                    {{ dict "Class" "far fa-calendar-alt" | partial "plugin/icon.html" }}&nbsp;<time datetime="{{ . }}">{{ . }}</time>&nbsp;
+                    <i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="{{ . }}">{{ . }}</time>&nbsp;
                 {{- end -}}
-                {{ dict "Class" "fas fa-pencil-alt" | partial "plugin/icon.html" }}&nbsp;{{ T "wordCount" .WordCount }}&nbsp;
-                {{ dict "Class" "far fa-clock" | partial "plugin/icon.html" }}&nbsp;{{ T "readingTime" .ReadingTime }}&nbsp;
+                <i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;{{ T "wordCount" .WordCount }}&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;{{ T "readingTime" .ReadingTime }}&nbsp;
                 {{- $comment := .Scratch.Get "comment" | default dict -}}
-                {{- $valine := $comment.valine | default dict -}}
-                {{- $waline := $comment.waline | default dict -}}
-                {{- /* Each counts the views only where its element is on the page. */ -}}
-                {{- if and (eq $comment.type "valine") $valine.visitor -}}
+                {{- if $comment.enable | and $comment.valine.enable | and $comment.valine.visitor -}}
                     <span id="{{ .RelPermalink }}" class="leancloud_visitors" data-flag-title="{{ .Title }}">
-                        {{ dict "Class" "far fa-eye" | partial "plugin/icon.html" }}&nbsp;<span class=leancloud-visitors-count></span>&nbsp;{{ T "views" }}
+                        <i class="far fa-eye" aria-hidden="true"></i>&nbsp;<span class=leancloud-visitors-count></span>&nbsp;{{ T "views" }}
                     </span>&nbsp;
                 {{- end -}}
-                {{- /* Waline fills in the counts of the current page and shows them; see assets/js/features/comment/waline.js. */ -}}
-                {{- if eq $comment.type "waline" -}}
-                    {{- if eq $waline.pageview true -}}
-                        <span class="waline-pageview" hidden>
-                            {{ dict "Class" "far fa-eye" | partial "plugin/icon.html" }}&nbsp;<span data-count></span>&nbsp;{{ T "views" }}&nbsp;
-                        </span>
-                    {{- end -}}
-                    {{- if eq $waline.comment true -}}
-                        <span class="waline-comment" hidden>
-                            <a href="#comments">
-                                {{- dict "Class" "far fa-comment" | partial "plugin/icon.html" }}&nbsp;<span data-count></span>&nbsp;{{ T "comments" -}}
-                            </a>&nbsp;
-                        </span>
-                    {{- end -}}
-                {{- end -}}
             </div>
-            {{- /* A post published first elsewhere links to the original. */ -}}
-            {{- $canonical := partial "function/canonical.html" . -}}
-            {{- if and $params.linktocanonical (ne $canonical .Permalink) -}}
-                <div class="post-meta-line">
-                    <span class="post-canonical">
-                        {{- /* HTML escaping only, as in the canonical link of head/link.html. */ -}}
-                        {{- $link := printf `<a href="%s" rel="noopener noreferrer" target="_blank">%s</a>` (htmlEscape $canonical) (htmlEscape (urls.Parse $canonical).Host) -}}
-                        {{- dict "Class" "fas fa-globe" | partial "plugin/icon.html" -}}&nbsp;{{- dict "Link" $link | T "originallyPublishedAt" | safeHTML -}}
-                    </span>
-                </div>
-            {{- end -}}
         </div>
 
         {{- /* Featured image */ -}}
         {{- $image := $params.featuredimage -}}
         {{- with .Resources.GetMatch "featured-image" -}}
-            {{- $image = .Name -}}
+            {{- $image = .RelPermalink -}}
         {{- end -}}
         {{- with $image -}}
-            <figure class="featured-image">
+            <div class="featured-image">
                 {{- dict "Src" . "Title" $.Description "Resources" $.Resources "Eager" true | partial "plugin/img.html" -}}
-                {{- /* A credit or caption for the image, in inline Markdown whatever the markup of the content */ -}}
-                {{- with $.Params.featuredimagecaption -}}
-                    {{- $caption := $.RenderString (dict "markup" "markdown") (string .) -}}
-                    {{- if strings.TrimSpace $caption -}}
-                        <figcaption class="featured-image-caption">{{ $caption }}</figcaption>
-                    {{- end -}}
-                {{- end -}}
-            </figure>
+            </div>
         {{- end -}}
 
         {{- /* Static TOC */ -}}
@@ -112,7 +79,7 @@
             <div class="details toc" id="toc-static" data-pagefind-ignore data-kept="{{ if $toc.keepStatic }}true{{ end }}">
                 <div class="details-summary toc-title">
                     <span>{{ T "contents" }}</span>
-                    <span>{{ dict "Class" "details-icon fas fa-angle-right" | partial "plugin/icon.html" }}</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
                 </div>
                 <div class="details-content toc-content" id="toc-content-static">
                     {{- dict "Content" .TableOfContents "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}

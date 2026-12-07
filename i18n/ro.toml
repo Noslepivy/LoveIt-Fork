@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "Salt la conținutul principal"
-
 [backToTop]
 other = "Înapoi Sus"
 
@@ -46,18 +43,6 @@ other = "Selectare Limbă"
 
 [switchTheme]
 other = "Schimbare Temă"
-
-[themeAuto]
-other = "Automat"
-
-[themeLight]
-other = "Luminos"
-
-[themeDark]
-other = "Întunecat"
-
-[menu]
-other = "Meniu"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -80,30 +65,6 @@ other = "ro"
 
 [walineLang]
 other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Răspunde la {{ .Post }} de pe un cont Mastodon sau de pe alt cont din Fediverse pentru a comenta."
-
-[mastodonPost]
-other = "această postare"
-
-[mastodonLoading]
-other = "Se încarcă comentariile…"
-
-[mastodonEmpty]
-other = "Încă nu există comentarii."
-
-[mastodonError]
-other = "Comentariile nu au putut fi încărcate."
-
-[mastodonSensitive]
-other = "Conținut sensibil"
-
-[mastodonAttachment]
-other = "Atașament"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +83,14 @@ other = "Anulare"
 [noResultsFound]
 other = "Nici un rezultat gasit"
 
-[searchResults]
-other = "Rezultatele căutării"
+[lunrLanguageCode]
+other = "ro"
 
-[searchSlashShortcut]
-other = "Apasă / pentru a deschide căutarea"
+[lunrLanguageLib]
+other = "lib/lunr/lunr.ro.js"
 
 [copyToClipboard]
 other = "Copiați în clipboard"
-
-[codeLineNumbers]
-other = "Numere de linie"
-
-[codeWrap]
-other = "Încadrarea liniilor"
 
 [cookieconsentMessage]
 other = "Acest site web utilizează Cookies pentru a vă îmbunătăți experiența."
@@ -145,15 +100,6 @@ other = "De acord"
 
 [cookieconsentLink]
 other = "Aflați mai multe"
-
-[zoomIn]
-other = "Mărește"
-
-[zoomOut]
-other = "Micșorează"
-
-[resetZoom]
-other = "Resetează zoomul"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -182,9 +128,6 @@ other = "{{ .Count }} minute"
 [views]
 other = "vizualizări"
 
-[comments]
-other = "comentarii"
-
 [author]
 other = "Autor"
 
@@ -194,23 +137,14 @@ other = "Actualizat la {{ .Date }}"
 [readMarkdown]
 other = "Citire Markdown"
 
-[originallyPublishedAt]
-other = "Publicat inițial pe {{ .Link }}"
-
 [back]
 other = "Înapoi"
 
 [home]
 other = "Acasă"
 
-[pages]
-other = "Pagini"
-
 [readMore]
 other = "Citește mai mult"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -271,14 +205,4 @@ other = "SCHIMBAT"
 
 [deleted]
 other = "ȘTERS"
-
-[deprecated]
-other = "ÎNVECHIT"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "Bifat"
-
-[taskUnchecked]
-other = "Nebifat"

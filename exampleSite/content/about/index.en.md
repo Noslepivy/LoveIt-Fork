@@ -13,7 +13,7 @@ math:
 
 {{< style "img { height: 1.25rem; }" >}}
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/dillonzq/LoveIt?style=flat-square)](https://github.com/dillonzq/LoveIt/releases)
-[![Hugo](https://img.shields.io/badge/Hugo-%5E0.146.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
+[![Hugo](https://img.shields.io/badge/Hugo-%5E0.128.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/github/license/dillonzq/LoveIt?style=flat-square)](https://github.com/dillonzq/LoveIt/blob/master/LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/dillonzq/LoveIt?style=social)](https://github.com/dillonzq/LoveIt)
 [![GitHub forks](https://img.shields.io/github/forks/dillonzq/LoveIt?style=social)](https://github.com/dillonzq/LoveIt/fork)
@@ -35,9 +35,9 @@ math:
 * :(far fa-chart-bar): **[Fathom Analytics](https://usefathom.com/)** supported
 * :(fas fa-chart-column): **[Plausible Analytics](https://plausible.io/)** supported
 * :(fab fa-yandex-international): **[Yandex Metrica](https://metrica.yandex.com/)** supported
-* :(fas fa-sitemap): Search engine **verification** supported (Google, Bing, Yandex and Baidu)
-* :(fas fa-tachometer-alt): Third-party libraries **served from your site** by default, with an optional **CDN**
-* :(fas fa-cloud-download-alt): **Responsive images** processed by Hugo, with WebP copies, `width`/`height` and native lazy loading
+* :(fas fa-sitemap): Search engine **verification** supported (Google, Bind, Yandex and Baidu)
+* :(fas fa-tachometer-alt): **CDN** for third-party libraries supported
+* :(fas fa-cloud-download-alt): Automatically converted images with **Lazy Load** by [lazysizes](https://github.com/aFarkas/lazysizes)
 
 ### Appearance and Layout
 
@@ -47,16 +47,14 @@ math:
 * :(fas fa-ellipsis-h): **Pagination** supported
 * :(far fa-list-alt): Easy-to-use and self-expanding **table of contents**
 * :(fas fa-language): **Multilanguage** supported and i18n ready
-* :(fas fa-text-width): **Right-to-left** languages supported
 * :(fab fa-css3-alt): Beautiful **CSS animation**
-* :(fas fa-universal-access): **Accessibility**: skip link, reduced motion and semantic controls
 
 ### Social and Comment Systems
 
 * :(far fa-user): **Gravatar** supported by [Gravatar](https://gravatar.com)
 * :(fas fa-user-circle): Local **Avatar** supported
 * :(far fa-id-card): Up to **84** social links supported
-* :(fas fa-share-square): Up to **30** share sites supported
+* :(fas fa-share-square): Up to **27** share sites supported
 * :(far fa-comment): **Disqus** comment system supported by [Disqus](https://disqus.com)
 * :(far fa-comment-dots): **Gitalk** comment system supported by [Gitalk](https://github.com/gitalk/gitalk)
 * :(far fa-comment-alt): **Valine** comment system supported by [Valine](https://valine.js.org/)
@@ -65,15 +63,10 @@ math:
 * :(fas fa-comment-dots): **Commento** comment system supported by [Commento](https://commento.io/)
 * :(fas fa-comment-alt): **utterances** comment system supported by [utterances](https://utteranc.es/)
 * :(fas fa-comments): **giscus** comment system supported by [giscus](https://giscus.app/)
-* :(far fa-comment-dots): **Waline** comment system supported by [Waline](https://waline.js.org/)
-* :(far fa-comments): **Twikoo** comment system supported by [Twikoo](https://twikoo.js.org/)
-* :(fab fa-mastodon): **Mastodon** comments: the replies to a post on [Mastodon](https://joinmastodon.org/) or another Fediverse server
-* :(fas fa-comment-dots): **Comentario** comment system supported by [Comentario](https://comentario.app/)
-* :(fas fa-comment-dots): **Remark42** comment system supported by [Remark42](https://remark42.com/)
 
 ### Extended Features
 
-* :(fas fa-search): **Search** supported by [Fuse.js](https://fusejs.io/), [algolia](https://www.algolia.com/) or [Pagefind](https://pagefind.app/)
+* :(fas fa-search): **Search** supported by [Lunr.js](https://lunrjs.com/) or [algolia](https://www.algolia.com/)
 * :(far fa-grin-tongue-wink): **Twemoji** supported
 * :(fas fa-code): Automatically **highlighting** code
 * :(far fa-copy): **Copy code** to clipboard with one click
@@ -82,7 +75,7 @@ math:
 * :(fas fa-superscript): Extended Markdown syntax for **ruby annotation**
 * :(fas fa-percentage): Extended Markdown syntax for **fraction**
 * :(fas fa-square-root-alt): **Mathematical formula** supported by [$\KaTeX$](https://katex.org/)
-* :(fas fa-project-diagram): **Diagrams** shortcode supported by [Pele](https://github.com/obsidianmd/pele) or [mermaid](https://github.com/mermaid-js/mermaid)
+* :(fas fa-project-diagram): **Diagrams** shortcode supported by [mermaid](https://github.com/mermaid-js/mermaid)
 * :(fas fa-chart-pie): **Interactive data visualization** shortcode supported by [ECharts](https://echarts.apache.org/)
 * :(fas fa-map-marked-alt): **Mapbox** shortcode supported by [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js)
 * :(fas fa-music): **Music player** shortcode supported by [APlayer](https://github.com/MoePlayer/APlayer) and [MetingJS](https://github.com/metowolf/MetingJS)
@@ -108,24 +101,24 @@ Thanks to the authors of following resources included in the theme:
 * [modern-normalize](https://github.com/sindresorhus/modern-normalize)
 * [Font Awesome](https://fontawesome.com/)
 * [Simple Icons](https://github.com/simple-icons/simple-icons)
+* [Animate.css](https://daneden.github.io/animate.css/)
+* [autocomplete](https://github.com/algolia/autocomplete)
+* [Lunr.js](https://lunrjs.com/)
 * [algoliasearch](https://github.com/algolia/algoliasearch-client-javascript)
-* [Fuse.js](https://fusejs.io/)
-* [Pagefind](https://pagefind.app/)
-* [Twemoji](https://github.com/jdecked/twemoji)
+* [lazysizes](https://github.com/aFarkas/lazysizes)
+* [object-fit-images](https://github.com/fregante/object-fit-images)
+* [Twemoji](https://github.com/twitter/twemoji)
 * [emoji-data](https://github.com/iamcal/emoji-data)
 * [lightGallery](https://github.com/sachinchoolur/lightgallery)
+* [clipboard.js](https://github.com/zenorocha/clipboard.js)
 * [Sharer.js](https://github.com/ellisonleao/sharer.js)
 * [TypeIt](https://typeitjs.com/)
 * [$\KaTeX$](https://katex.org/)
 * [mermaid](https://github.com/mermaid-js/mermaid)
-* [Pele](https://github.com/obsidianmd/pele)
 * [ECharts](https://echarts.apache.org/)
 * [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js)
 * [APlayer](https://github.com/MoePlayer/APlayer)
 * [MetingJS](https://github.com/metowolf/MetingJS)
 * [Gitalk](https://github.com/gitalk/gitalk)
 * [Valine](https://valine.js.org/)
-* [Waline](https://waline.js.org/)
-* [Twikoo](https://twikoo.js.org/)
-* [DOMPurify](https://github.com/cure53/DOMPurify)
 * [cookieconsent](https://github.com/osano/cookieconsent)

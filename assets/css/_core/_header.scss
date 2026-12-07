@@ -1,8 +1,10 @@
+@use "sass:color";
+
 header {
   width: 100%;
   z-index: 150;
   background-color: $header-background-color;
-  @include transition(box-shadow 0.3s ease, transform 0.5s ease, opacity 0.5s ease);
+  @include transition(box-shadow 0.3s ease-out);
 
   [theme=dark] & {
     background-color: $header-background-color-dark;
@@ -10,17 +12,20 @@ header {
 
   .logo {
     min-height: 1.5em;
-    width: auto;
     height: 1.5em;
     vertical-align: text-bottom;
   }
 
   .logo, .header-title-pre {
-    padding-inline-end: .25rem;
+    padding-right: .25rem;
+  }
+
+  .header-title-pre svg {
+    vertical-align: -.3em;
   }
 
   .header-title-post {
-    padding-inline-start: .25rem;
+    padding-left: .25rem;
   }
 
   &:hover {
@@ -39,7 +44,7 @@ header {
 .header-title {
   font-family: var(--header-title-font-family);
   font-weight: bold;
-  margin-inline-end: .5rem;
+  margin-right: .5rem;
   min-width: 10%;
   overflow: hidden;
   white-space: nowrap;
@@ -51,10 +56,71 @@ header {
   position: relative;
 }
 
+.menu-dropdown {
+  position: relative;
+  display: inline-block;
+
+  > .dropdown-toggle {
+    display: block;
+    cursor: pointer;
+  }
+
+  > .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    min-width: 12rem;
+    margin: 0;
+    padding: .4rem 0;
+    list-style: none;
+    line-height: 1.5;
+    background: $header-background-color;
+    @include box-shadow(0 .25rem .75rem rgba(0, 0, 0, .2));
+
+    [theme=dark] & {
+      background: $header-background-color-dark;
+    }
+
+    > li > .dropdown-item {
+      display: block;
+      padding: .5rem 1rem;
+
+      &:hover, &.active {
+        color: $header-hover-color;
+        background: #ddd;
+
+        [theme=dark] & {
+          color: $header-hover-color-dark;
+          background: #222;
+        }
+      }
+    }
+  }
+
+  &[open] > .dropdown-menu {
+    display: block;
+  }
+
+  &[open] > .dropdown-toggle{
+    color: $header-hover-color;
+    font-weight: bold;
+    background: #ddd;
+  }
+
+  [theme=dark] &[open] > .dropdown-toggle {
+    color: $header-hover-color-dark;
+    background: #222;
+  }
+
+  &[open] > .dropdown-toggle .dropdown-icon {
+    transform: rotate(180deg);
+  }
+}
+
 .language-select {
   position: absolute;
   opacity: 0;
-  inset-inline-start: 0;
+  left: 0;
   top: 0;
   width: 100%;
   height: 100%;
@@ -64,21 +130,92 @@ header {
   }
 }
 
-.theme-switch .icon {
+.search {
+  position: relative;
+
+  input {
+    color: transparent;
+    box-sizing: border-box;
+    height: 2.5rem;
+    width: 2.5rem;
+    @include border-radius(.5rem);
+    border: none;
+    outline: none;
+    background-color: $header-background-color;
+    vertical-align: baseline !important;
+    @include transition(width 0.3s ease-out);
+
+    [theme=dark] & {
+      background-color: $header-background-color-dark;
+    }
+  }
+
+  @include placeholder(transparent);
+
+  .search-button {
+    margin: 0;
+    position: absolute;
+    left: auto;
+    right: 1rem;
+  }
+
+  .search-toggle {
+    left: .5rem;
+    right: auto;
+  }
+
+  .search-loading {
+    display: none;
+  }
+
+  .search-clear {
+    display: none;
+  }
+
+  .open &, &.mobile {
+    input {
+      color: $global-font-color;
+      background-color: $search-background-color;
+      padding: 0 2rem 0 2rem;
+    }
+
+    [theme=dark] & {
+      input {
+        color: $global-font-color-dark;
+        background-color: $search-background-color-dark;
+      }
+
+      @include placeholder($global-font-secondary-color-dark);
+    }
+
+    @include placeholder($global-font-secondary-color);
+
+    .search-button {
+      color: $global-font-secondary-color;
+
+      [theme=dark] & {
+        color: $global-font-secondary-color-dark;
+      }
+    }
+
+    .search-clear:hover {
+      color: #ff6b6b;
+    }
+
+    .search-toggle:hover {
+      cursor: default;
+    }
+  }
+}
+
+.theme-switch i {
   @include transform(rotate(225deg));
-}
-
-// Show the icon of the configured mode (plugin/theme-switch.html).
-.theme-switch .theme-icon-light,
-.theme-switch .theme-icon-dark,
-[cfg-theme=light] .theme-switch .theme-icon-auto,
-[cfg-theme=dark] .theme-switch .theme-icon-auto {
-  display: none;
-}
-
-[cfg-theme=light] .theme-switch .theme-icon-light,
-[cfg-theme=dark] .theme-switch .theme-icon-dark {
-  display: inline-block;
+  [cfg-theme=light] & {
+    --fa: '\f185';
+  }
+  [cfg-theme=dark] & {
+    --fa: '\f186';
+  }
 }
 
 #header-desktop {
@@ -92,64 +229,38 @@ header {
   }
 
   .header-wrapper {
-    padding-block: 0;
-    padding-inline: 10vh 2rem;
+    padding: 0 2rem 0 3vh;
 
     .header-title {
       font-size: var(--header-title-font-size);
     }
 
     .menu {
-      overflow: hidden;
+      overflow: visible;
       white-space: nowrap;
 
       .menu-inner {
         float: right;
-
-        [dir=rtl] & {
-          float: left;
-        }
       }
 
       .menu-item {
         margin: 0 .5rem;
 
         &.delimiter {
-          border-inline-start: 1.5px solid $global-font-color;
+          border-left: 1.5px solid $global-font-color;
 
           [theme=dark] & {
-            border-inline-start-color: $global-border-color-dark;
+            border-left-color: $global-border-color-dark;
           }
         }
 
         &.language {
-          margin-inline-end: 0;
+          margin-right: 0;
         }
 
-        // The search dialog's bar covers this slot and grows with it (see _search.scss).
-        &.search-toggle {
-          box-sizing: border-box;
-          width: 2.5rem;
-          height: 2.5rem;
-          margin-inline: 0 -.25rem;
-          padding-inline-start: .5rem;
-          line-height: 2.5rem;
-          text-align: start;
-          vertical-align: baseline;
-          @include border-radius(.5rem);
-
-          @media (prefers-reduced-motion: no-preference) {
-            @include transition(width 0.3s ease, margin 0.3s ease);
-          }
+        &.search {
+          margin: 0 -.5rem 0 0;
         }
-      }
-
-      // Isolate each link from the bidirectional text around it. Otherwise, in a
-      // right-to-left page, Latin labels and the spaces between them merge into one
-      // left-to-right run: the links appear in reverse order and a link can split
-      // into fragments too small to be a 24 CSS px target (WCAG 2.2 SC 2.5.8).
-      a.menu-item {
-        unicode-bidi: isolate;
       }
 
       a.active {
@@ -160,13 +271,28 @@ header {
           color: $header-hover-color-dark;
         }
       }
+
+      .menu-dropdown {
+        &:hover > .dropdown-menu,
+        &:focus-within > .dropdown-menu {
+          display: block;
+        }
+
+        &:hover > .dropdown-toggle .dropdown-icon,
+        &:focus-within > .dropdown-toggle .dropdown-icon {
+          transform: rotate(180deg);
+        }
+      }
     }
   }
-}
 
-#header-desktop.open .header-wrapper .menu .menu-item.search-toggle {
-  width: 24rem;
-  margin-inline: .5rem;
+  &.open .header-wrapper .menu .menu-item.search {
+    margin: 0 .25rem 0 .5rem;
+
+    input {
+      width: 24rem;
+    }
+  }
 }
 
 #header-mobile {
@@ -186,7 +312,7 @@ header {
     .header-wrapper {
       padding: 0 1rem;
       font-size: 1.125rem;
-      @include transition(margin-top 0.3s ease);
+      @include transition(margin-top 0.3s ease-out);
 
       .header-title {
         font-size: var(--header-title-font-size);
@@ -196,7 +322,7 @@ header {
       .menu-toggle {
         line-height: 4rem;
         cursor: pointer;
-        @include transition(width 0.3s ease);
+        @include transition(width 0.3s ease-out);
 
         span {
           display: block;
@@ -204,7 +330,7 @@ header {
           width: 1.5rem;
           height: 2px;
           @include border-radius(3px);
-          @include transition(all 0.3s ease-in-out);
+          @include transition(all 0.3s ease-out);
 
           [theme=dark] & {
             background: $global-font-color-dark;
@@ -243,56 +369,60 @@ header {
       padding-top: .5rem;
       @include box-shadow(0 .125rem .25rem rgba(0, 0, 0, .1));
 
-      // The search dialog's bar covers this row (see _search.scss).
       .search-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         box-sizing: border-box;
         padding: calc((var(--header-height) - 2.5rem) / 2) 1rem;
         line-height: 2.5rem;
       }
 
-      .search-toggle {
-        -webkit-appearance: none;
-        appearance: none;
-        display: flex;
-        align-items: center;
-        box-sizing: border-box;
-        width: 100%;
-        height: 2.5rem;
-        margin: 0;
-        padding: 0;
-        padding-inline-end: 1rem;
-        border: 0;
-        font: inherit;
-        line-height: inherit;
-        color: $global-font-secondary-color;
-        background-color: $search-background-color;
-        cursor: text;
-        @include border-radius(.5rem);
+      .search {
+        flex-grow: 10;
 
-        [theme=dark] & {
-          color: $global-font-secondary-color-dark;
-          background-color: $search-background-color-dark;
+        .algolia-autocomplete, input {
+          width: 100%;
         }
+      }
 
-        .search-icon {
-          flex: none;
-          width: 2rem;
-          padding-inline-start: .5rem;
-          box-sizing: border-box;
-          text-align: start;
-        }
+      .search-button {
+        top: 0;
+      }
 
-        .search-placeholder {
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
+      .search-cancel {
+        display: none;
+        margin-left: .75rem;
       }
 
       .menu-item {
         display: block;
+        line-height: 2.5rem;
+      }
+
+      .menu-dropdown {
+        display: block;
         width: 100%;
         line-height: 2.5rem;
+
+        > .dropdown-toggle {
+          display: block;
+          margin: 0;
+          padding: 0 0 0 1rem ;
+        }
+
+        > .dropdown-menu {
+          position: static;
+          min-width: 0;
+          padding: 0 0 .25rem;
+          line-height: 2.25rem;
+          background: transparent;
+          box-shadow: none;
+
+          [theme=dark] & {
+          background: transparent;
+          }
+        }
       }
 
       &.active {
@@ -306,7 +436,6 @@ header {
     }
   }
 
-  // While searching, the title row slides up and the search row takes its place.
   &.open {
     .header-wrapper {
       margin-top: calc(0px - var(--header-height));
@@ -318,6 +447,134 @@ header {
 
       .menu-item {
         display: none;
+      }
+
+      .search-cancel {
+        display: inline;
+      }
+    }
+  }
+}
+
+.search-dropdown {
+  position: fixed;
+  z-index: 200;
+  top: var(--header-height);
+  @include box-shadow(0 .125rem .25rem rgba(0, 0, 0, .1));
+
+  &.desktop {
+    right: 2rem;
+    width: 30rem;
+  }
+
+  &.mobile {
+    right: 0;
+    width: 100%;
+  }
+
+  .dropdown-menu {
+    right: 0 !important;
+    background-color: $global-background-color;
+
+    [theme=dark] & {
+      background-color: $global-background-color-dark;
+    }
+
+    .suggestions {
+      overflow-y: auto;
+      max-height: calc(100vh - var(--header-height));
+
+      .suggestion {
+        padding: .75rem 1rem;
+
+        .suggestion-title {
+          display: inline-block;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          font-size: 1rem;
+          font-weight: bold;
+          max-width: 75%;
+        }
+
+        .suggestion-date {
+          font-size: .875rem;
+          float: right;
+          text-align: right;
+          color: $global-font-secondary-color;
+
+          [theme=dark] & {
+            color: $global-font-secondary-color-dark;
+          }
+        }
+
+        .suggestion-context {
+          line-height: 1.25rem;
+          @include box(vertical);
+          -webkit-line-clamp: 2;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          @include overflow-wrap(break-word);
+          color: $global-font-secondary-color;
+
+          [theme=dark] & {
+            color: $global-font-secondary-color-dark;
+          }
+        }
+
+        em {
+          font-style: normal;
+          font-weight: bold;
+          color: $global-font-color;
+          background-color: $selection-color;
+
+          [theme=dark] & {
+            color: $global-font-color-dark;
+            background-color: $selection-color-dark;
+          }
+        }
+
+        &.cursor {
+          background: color.adjust($code-background-color, $lightness: -5%, $space: hsl);
+
+          [theme=dark] & {
+            background: color.adjust($code-background-color-dark, $lightness: 5%, $space: hsl);
+          }
+        }
+
+        &:hover {
+          cursor: pointer;
+        }
+      }
+    }
+
+    .search-empty {
+      padding: 1rem;
+      text-align: center;
+
+      .search-query {
+        font-weight: bold;
+
+        [theme=dark] & {
+          color: #ddd;
+        }
+      }
+    }
+
+    .search-footer {
+      padding: .5rem 1rem;
+      float: right;
+      font-size: .8rem;
+      color: $global-font-secondary-color;
+
+      [theme=dark] {
+        color: $global-font-secondary-color-dark;
+      }
+
+      @include link(false, false);
+
+      a {
+        font-size: 1rem;
       }
     }
   }

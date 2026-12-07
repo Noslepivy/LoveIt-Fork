@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "মূল বিষয়বস্তুতে যান"
-
 [backToTop]
 other = "উপরে ফিরে যান"
 
@@ -46,18 +43,6 @@ other = "ভাষা নির্বাচন"
 
 [switchTheme]
 other = "থিম পরিবর্তন"
-
-[themeAuto]
-other = "স্বয়ংক্রিয়"
-
-[themeLight]
-other = "হালকা"
-
-[themeDark]
-other = "গাঢ়"
-
-[menu]
-other = "মেনু"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -77,34 +62,6 @@ other = "bn_IN"
 
 [giscusLang]
 other = "en"
-
-# Waline has no locale for this language, so it uses English
-[walineLang]
-other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "মন্তব্য করতে Mastodon বা অন্য কোনো ফেডিভার্স অ্যাকাউন্ট থেকে {{ .Post }} উত্তর দিন।"
-
-[mastodonPost]
-other = "এই পোস্টে"
-
-[mastodonLoading]
-other = "মন্তব্য লোড হচ্ছে…"
-
-[mastodonEmpty]
-other = "এখনো কোনো মন্তব্য নেই।"
-
-[mastodonError]
-other = "মন্তব্য লোড করা যায়নি।"
-
-[mastodonSensitive]
-other = "সংবেদনশীল বিষয়বস্তু"
-
-[mastodonAttachment]
-other = "সংযুক্তি"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -123,20 +80,11 @@ other = "বাতিল করুন"
 [noResultsFound]
 other = "কোনো ফলাফল পাওয়া যায় নি"
 
-[searchResults]
-other = "অনুসন্ধানের ফলাফল"
-
-[searchSlashShortcut]
-other = "অনুসন্ধান খুলতে / চাপুন"
+[lunrLanguageCode]
+other = "en"
 
 [copyToClipboard]
 other = "ক্লিপবোর্ডে কপি করুন"
-
-[codeLineNumbers]
-other = "লাইন নম্বর"
-
-[codeWrap]
-other = "লাইন মোড়ানো"
 
 [cookieconsentMessage]
 other = "এই ওয়েবসাইটটি আপনার ব্রাউজিং অভিজ্ঞতা সমৃদ্ধ করতে কুকিজ ব্যবহার করে।"
@@ -146,15 +94,6 @@ other = "বুঝেছি!"
 
 [cookieconsentLink]
 other = "আরো জানুন"
-
-[zoomIn]
-other = "বড় করুন"
-
-[zoomOut]
-other = "ছোট করুন"
-
-[resetZoom]
-other = "জুম রিসেট করুন"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -183,9 +122,6 @@ other = "{{ .Count }} মিনিট"
 [views]
 other = "ভিউ"
 
-[comments]
-other = "মন্তব্য"
-
 [author]
 other = "লেখক"
 
@@ -195,23 +131,14 @@ other = "{{ .Date }} তারিখে আপডেট হয়েছে"
 [readMarkdown]
 other = "মার্কডাউন পড়ুন"
 
-[originallyPublishedAt]
-other = "মূলত {{ .Link }}-এ প্রকাশিত"
-
 [back]
 other = "পিছনে"
 
 [home]
 other = "হোম"
 
-[pages]
-other = "পৃষ্ঠাসমূহ"
-
 [readMore]
 other = "আরো পড়ুন"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -272,14 +199,4 @@ other = "পরিবর্তিত"
 
 [deleted]
 other = "মুছে ফেলা হয়েছে"
-
-[deprecated]
-other = "অপ্রচলিত"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "চিহ্নিত"
-
-[taskUnchecked]
-other = "চিহ্নিত নয়"

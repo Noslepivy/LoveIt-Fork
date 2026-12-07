@@ -66,13 +66,10 @@ code, pre {
     .code-title {
       width: 100%;
       padding: .4rem;
-      color: inherit;
-      font-weight: inherit;
-      text-align: start;
     }
 
     .code-title::after {
-      padding-inline-start: .2rem;
+      padding-left: .2rem;
       content: "Code";
     }
 
@@ -85,30 +82,15 @@ code, pre {
     .arrow {
       padding: 0 .2rem;
       @include transition(transform 0.2s ease);
-
-      [dir=rtl] & {
-        @include transform(rotate(180deg));
-      }
     }
 
     .ellipses {
       padding: .4rem;
     }
 
-    // Announces the result of the copy button to screen readers only.
-    .copy-status {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .line-numbers-toggle, .wrap-toggle, .copy {
+    .copy {
       display: none;
       padding: .4rem;
-      color: inherit;
 
       &:hover {
         cursor: pointer;
@@ -119,35 +101,12 @@ code, pre {
         }
       }
     }
-
-    // The icon of a toggle that is on is highlighted. Hovering a toggle that is
-    // off only darkens its icon, so it does not look on.
-    .line-numbers-toggle, .wrap-toggle {
-      &:hover {
-        color: $global-link-color;
-
-        [theme=dark] & {
-          color: $global-link-hover-color-dark;
-        }
-      }
-
-      &[aria-pressed=true] {
-        &, &:hover {
-          color: $single-link-color;
-        }
-
-        [theme=dark] &, [theme=dark] &:hover {
-          color: $single-link-color-dark;
-        }
-      }
-    }
   }
 
   .highlight {
     position: relative;
     max-height: 0;
     overflow-y: hidden;
-    visibility: hidden;
     @include details-transition-open;
     background: $code-background-color;
 
@@ -155,10 +114,8 @@ code, pre {
       background: $code-background-color-dark;
     }
 
-    // A pale yellow tint marks highlighted lines in the light theme; darkening
-    // the gray background instead would push the code colors below 4.5:1.
     .hl {
-      background-color: round-rgb(color.mix(#fff3b0, $code-background-color, 50%, $method: rgb));
+      background-color: color.adjust($code-background-color, $lightness: -10%, $space: hsl);
 
       [theme=dark] & {
         background-color: color.adjust($code-background-color-dark, $lightness: -5%, $space: hsl);
@@ -214,14 +171,13 @@ code, pre {
         display: none;
       }
 
-      .line-numbers-toggle, .wrap-toggle, .copy {
-        display: inline-block;
+      .copy {
+        display: inline;
       }
     }
 
     .highlight {
       max-height: 20000px;
-      visibility: visible;
       @include details-transition-close;
     }
   }
@@ -248,53 +204,6 @@ code, pre {
       [theme=dark] & {
         color: $code-info-color-dark;
       }
-    }
-  }
-
-  // Long lines wrap within the block, between words where they can. A line is
-  // a flex row, so its wrapped part stays to the right of the line number.
-  // Wrapped code can be taller than the max-height that animates opening.
-  &.open.code-wrap .highlight {
-    max-height: none;
-  }
-
-  &.code-wrap .highlight span.line {
-    display: flex;
-
-    > .cl {
-      flex: 1;
-      min-width: 0;
-      white-space: pre-wrap;
-      @include line-break(auto);
-      overflow-wrap: anywhere;
-    }
-  }
-
-  // Feedback after the copy button is clicked: the button turns green and the
-  // code flashes, or the button turns red and the code is left selected.
-  &.copied .code-header .copy {
-    &, &:hover {
-      color: $code-copied-color;
-    }
-
-    [theme=dark] &, [theme=dark] &:hover {
-      color: $code-copied-color-dark;
-    }
-  }
-
-  &.copy-failed .code-header .copy {
-    &, &:hover {
-      color: $code-copy-failed-color;
-    }
-
-    [theme=dark] &, [theme=dark] &:hover {
-      color: $code-copy-failed-color-dark;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    &.copied span.cl {
-      animation: code-copied-flash 1s both;
     }
   }
 }

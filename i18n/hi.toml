@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "मुख्य सामग्री पर जाएँ"
-
 [backToTop]
 other = "वापस शीर्ष पर"
 
@@ -46,18 +43,6 @@ other = "भाषा चुने"
 
 [switchTheme]
 other = "थीम स्विच करें"
-
-[themeAuto]
-other = "स्वचालित"
-
-[themeLight]
-other = "लाइट"
-
-[themeDark]
-other = "डार्क"
-
-[menu]
-other = "मेनू"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -80,30 +65,6 @@ other = "en"
 
 [walineLang]
 other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "टिप्पणी करने के लिए Mastodon या किसी अन्य फ़ेडिवर्स खाते से {{ .Post }} का जवाब दें।"
-
-[mastodonPost]
-other = "इस पोस्ट"
-
-[mastodonLoading]
-other = "टिप्पणियाँ लोड हो रही हैं…"
-
-[mastodonEmpty]
-other = "अभी तक कोई टिप्पणी नहीं।"
-
-[mastodonError]
-other = "टिप्पणियाँ लोड नहीं हो सकीं।"
-
-[mastodonSensitive]
-other = "संवेदनशील सामग्री"
-
-[mastodonAttachment]
-other = "संलग्नक"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +83,11 @@ other = "रद्द करना"
 [noResultsFound]
 other = "कोई परिणाम नहीं मिला"
 
-[searchResults]
-other = "खोज परिणाम"
-
-[searchSlashShortcut]
-other = "खोज खोलने के लिए / दबाएँ"
+[lunrLanguageCode]
+other = "hi"
 
 [copyToClipboard]
 other = "क्लिपबोर्ड पर कॉपी करें"
-
-[codeLineNumbers]
-other = "पंक्ति संख्या"
-
-[codeWrap]
-other = "पंक्ति रैप"
 
 [cookieconsentMessage]
 other = "यह वेबसाइट आपके अनुभव को बेहतर बनाने के लिए कुकीज़ का उपयोग करती है।"
@@ -145,15 +97,6 @@ other = "समझ गया!"
 
 [cookieconsentLink]
 other = "और अधिक जानें"
-
-[zoomIn]
-other = "ज़ूम इन करें"
-
-[zoomOut]
-other = "ज़ूम आउट करें"
-
-[resetZoom]
-other = "ज़ूम रीसेट करें"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -182,9 +125,6 @@ other = "{{ .Count }} मिनट"
 [views]
 other = "दर्शकों"
 
-[comments]
-other = "टिप्पणियाँ"
-
 [author]
 other = "रचयिता"
 
@@ -194,23 +134,14 @@ other = "संशोधित किया गया {{ .Date }}"
 [readMarkdown]
 other = "मार्कडाउन पढ़ें"
 
-[originallyPublishedAt]
-other = "मूल रूप से {{ .Link }} पर प्रकाशित"
-
 [back]
 other = "पीछे"
 
 [home]
 other = "घर"
 
-[pages]
-other = "पृष्ठ"
-
 [readMore]
 other = "अधिक पढ़ें"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -271,14 +202,4 @@ other = "बदला हुआ"
 
 [deleted]
 other = "हटाए गए"
-
-[deprecated]
-other = "अप्रचलित"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "चिह्नित"
-
-[taskUnchecked]
-other = "अचिह्नित"

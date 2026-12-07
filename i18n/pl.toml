@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "Przejdź do treści głównej"
-
 [backToTop]
 other = "Powrót do góry"
 
@@ -46,18 +43,6 @@ other = "Wybierz język"
 
 [switchTheme]
 other = "Przełącz schemat"
-
-[themeAuto]
-other = "Automatyczny"
-
-[themeLight]
-other = "Jasny"
-
-[themeDark]
-other = "Ciemny"
-
-[menu]
-other = "Menu"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -80,30 +65,6 @@ other = "pl"
 
 [walineLang]
 other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Odpowiedz na {{ .Post }} z konta Mastodon lub innego konta w Fediwersum, aby dodać komentarz."
-
-[mastodonPost]
-other = "ten wpis"
-
-[mastodonLoading]
-other = "Wczytywanie komentarzy…"
-
-[mastodonEmpty]
-other = "Nie ma jeszcze komentarzy."
-
-[mastodonError]
-other = "Nie udało się wczytać komentarzy."
-
-[mastodonSensitive]
-other = "Treść wrażliwa"
-
-[mastodonAttachment]
-other = "Załącznik"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,29 +83,11 @@ other = "Anuluj"
 [noResultsFound]
 other = "Nie znaleziono wyników"
 
-[searchResults]
-other = "Wyniki wyszukiwania"
-
-[searchSlashShortcut]
-other = "Naciśnij /, aby otworzyć wyszukiwanie"
+[lunrLanguageCode]
+other = "pl"
 
 [copyToClipboard]
 other = "Skopiuj do schowka"
-
-[codeLineNumbers]
-other = "Numery wierszy"
-
-[codeWrap]
-other = "Zawijanie wierszy"
-
-[zoomIn]
-other = "Powiększ"
-
-[zoomOut]
-other = "Pomniejsz"
-
-[resetZoom]
-other = "Resetuj powiększenie"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -173,9 +116,6 @@ other = "{{ .Count }} minuty"
 [views]
 other = "wyświetleń"
 
-[comments]
-other = "komentarzy"
-
 [author]
 other = "Autor"
 
@@ -185,23 +125,14 @@ other = "Zaktualizowano {{ .Date }}"
 [readMarkdown]
 other = "Zobacz Markdown"
 
-[originallyPublishedAt]
-other = "Pierwotnie opublikowano w {{ .Link }}"
-
 [back]
 other = "Wstecz"
 
 [home]
 other = "Strona główna"
 
-[pages]
-other = "Strony"
-
 [readMore]
 other = "Czytaj więcej"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 
 [cookieconsentMessage]
 other = "Ta strona korzysta z plików Cookies, aby poprawić komfort użytkowania."
@@ -271,14 +202,4 @@ other = "Zmieniono"
 
 [deleted]
 other = "Usunięte"
-
-[deprecated]
-other = "Przestarzałe"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "Zaznaczone"
-
-[taskUnchecked]
-other = "Niezaznaczone"

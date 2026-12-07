@@ -5,6 +5,7 @@ date: 2020-03-05T15:58:26+08:00
 lastmod: 2020-03-05T15:58:26+08:00
 draft: false
 author: "Dillon"
+authorLink: "https://dillonzq.com"
 description: "Find out how to create and organize your content quickly and intuitively in LoveIt theme."
 images: []
 resources:
@@ -51,39 +52,9 @@ The **priority** of references is also in the above order.
 There are many places in the theme where the above local resource references can be used,
 such as **links**, **images**, `image` shortcode, `music` shortcode and some params in the **front matter**.
 
-{{< version 0.4.2 >}} Images in page resources or in the assets directory are
-[processed](https://gohugo.io/content-management/image-processing/) by Hugo.
-This applies to Markdown images, the `image` shortcode, featured images and the home page avatar
-(the header logo only gets its `width` and `height`):
-
-* JPEG, PNG and WebP images get their `width` and `height`, which keeps the page from shifting while they load,
-  and a `srcset` of WebP copies, so browsers download a size that fits the screen.
-  {{< version 0.4.3 changed >}} Markdown images, the `image` shortcode and featured images get copies
-  480, 768, 1024, 1440 and 1920 pixels wide (800 before): only those narrower than the image plus one at its own width,
-  and 1920 pixels at most. Their `src` is the widest copy of at most 1024 pixels, or the narrowest copy when every copy is wider;
-  lightGallery opens the original file.
-  {{< version 0.4.3 >}} `widths` and `sizes` under `params.image` in the
-  [site configuration](../theme-documentation-basics#site-configuration) set the widths of these copies and the `sizes` attribute,
-  for example `widths = [800]` for a single copy as in earlier versions.
-  Unlike earlier versions, the original file is no longer added to `srcset`,
-  so browsers load images wider than 800 pixels as an 800 pixels wide copy; add a larger width to keep them sharp on wide or high-density screens.
-  Up to five copies per image make a build without Hugo's resource cache (`resources/_gen` by default) noticeably slower;
-  later builds reuse the cached copies. `widths = [480, 768, 1024]` builds faster, but images are less sharp on high-density screens.
-  The home page avatar keeps its own widths (160, 320 and 480 pixels) and is not affected by these settings,
-  but the same rules apply to it: its copies stop at 480 pixels and its `src` is the widest copy.
-  Images follow their Exif orientation. Before Hugo 0.155.0, PNG and WebP images
-  keep the original file so the browser can apply that orientation.
-* GIF, BMP, TIFF and animated PNG or WebP images get their `width` and `height` only, so animations keep playing.
-  So does an image Hugo cannot decode.
-* SVG and other formats, files in the **static** directory and remote URLs are used as they are.
-  Put an image in the page bundle or in **assets** to have it processed.
-
-WebP copies need the extended edition of Hugo before 0.153.0; with the standard edition of those versions,
-images only get their size.
-
-The featured image of a post and the home page avatar are loaded at once with `fetchpriority="high"`,
-because they are usually the largest element in the first screen.
-Other images use the browser's native lazy loading (`loading="lazy"`).
+Images in page resources or assets directory [processing](https://gohugo.io/content-management/image-processing/)
+will be supported in the future.
+It's really cool! :(far fa-grin-squint):
 {{< /admonition >}}
 
 ## 2 Front Matter {#front-matter}
@@ -105,45 +76,33 @@ date: 2020-03-04T15:58:26+08:00
 lastmod: 2020-03-04T15:58:26+08:00
 draft: true
 author: ""
-authors: []
+authorLink: ""
 description: ""
 license: ""
 images: []
-canonicalURL: ""
 
 tags: []
 categories: []
 
 featuredImage: ""
-featuredImageCaption: ""
 featuredImagePreview: ""
 
 hiddenFromHomePage: false
 hiddenFromSearch: false
-hiddenFromSearchEngines: false
 twemoji: false
 lightgallery: true
 ruby: true
 fraction: true
 fontawesome: true
 linkToMarkdown: true
-linkToCanonical: true
 rssFullText: false
 
 toc:
   enable: true
-  keepStatic: false
   auto: true
 code:
   copy: true
   maxShownLines: 50
-  lineNos: false
-  wrap: false
-  render:
-    goat: true
-    mermaid: true
-mermaid:
-  renderer: pele
 math:
   enable: false
   # ...
@@ -174,75 +133,39 @@ seo:
 
 * **title**: the title for the content.
 * **subtitle**: {{< version 0.2.0 >}} the subtitle for the content.
-* **date**: the datetime assigned to this page, which is usually fetched from the `date` field in front matter, but this behaviour is configurable in the [site configuration](../theme-documentation-basics#site-configuration).
+* **date**: the datetime assigned to this page, which is usually fetched from the `date` field in front matter, but this behaviour is configurabl in the [site configuration](../theme-documentation-basics#site-configuration).
 * **lastmod**: the datetime at which the content was last modified.
 * **draft**: if `true`, the content will not be rendered unless the `--buildDrafts`/`-D` flag is passed to the `hugo` command.
-* **author**: the author for the content: the key of an author in `params.authors` (any case), or a name. Without it, the content is by the site author `params.author`.
-* **authors**: {{< version 0.4.3 >}} several authors for the content, such as `[alice, bob]`, each written like `author`. It replaces `author`. The post meta shows them separated by commas, like the tags.
-  A value is looked up as the key of an author in `params.authors`, then as the name of the site author `params.author.name`, then as the name of an author in `params.authors`.
-  An author found in the [site configuration](../theme-documentation-basics#site-configuration) shows its link and avatar, and its `jobTitle` and `sameAs` in the structured data.
-  Another author shows only the name and the user icon, without a link; if the site has an `authors` [taxonomy](https://gohugo.io/content-management/taxonomies/), an author without a link links to its term page.
-* **authorLink**: {{< version 0.4.3 deprecated >}} the link of the author. It is [deprecated](../theme-documentation-basics#deprecated-options): add the author to `params.authors` with its `link` and set `author` to its key. Until 0.5.0, it is still the link of the one author of the content, resolved against the page.
-* **authorAvatar**: {{< version 0.4.2 >}} {{< version 0.4.3 deprecated >}} the avatar of the author, shown in the post meta instead of the user icon: the name of a page resource, a path under `static/` or `assets/`, or a URL. It is [deprecated](../theme-documentation-basics#deprecated-options): add the author to `params.authors` with its `avatar` and set `author` to its key. Until 0.5.0, it is still the avatar of the one author of the content.
+* **author**: the author for the content.
+* **authorLink**: the link of the author.
 * **description**: the description for the content.
-* **license**: the special license for this content.
+* **license**: the special lisence for this content.
 * **images**: page images for Open Graph and Twitter Cards.
-* **canonicalURL**: {{< version 0.4.3 >}} the URL of the original of a regular page that duplicates it, such as a post first published on Medium or dev.to.
-  It replaces the permalink of the page in `<link rel="canonical">`, `og:url` and the structured data, telling search engines which URL you prefer them to show;
-  they may still choose another one. A canonical URL other than the permalink also leaves the page out of the sitemap,
-  and shows "Originally published at" with a link to it under the title of a post (see `linkToCanonical`).
-  It must be an http(s) URL on a domain name, not an IP address, with no user or fragment: write an internationalized domain name in Punycode,
-  and percent-encode the other non-ASCII characters and spaces, as a browser does when you copy a URL from its address bar.
-  If the domain name of your site is internationalized, write `baseURL` in Punycode as well, so that a `canonicalURL` naming the page itself is recognized.
-  An empty value, such as `canonicalURL: ""`, keeps the permalink; an invalid value, or any nonempty value on the home page, a section or a taxonomy, prints a build warning and is not used.
 
 * **tags**: the tags for the content.
 * **categories**: the categories for the content.
 
 * **featuredImage**: the featured image for the content.
-* **featuredImageCaption**: {{< version 0.4.3 >}} a caption under the featured image of the content, in inline Markdown, for example the credit of a photo: `Photo by [Jane Doe](https://example.com/jane) on [Pexels](https://www.pexels.com/)`. It is set per page.
 * **featuredImagePreview**: the featured image for the content preview in the home page.
 
 * **hiddenFromHomePage**: if `true`, the content will not be shown in the home page.
 * **hiddenFromSearch**: {{< version 0.2.0 >}} if `true`, the content will not be shown in the search results.
-* **hiddenFromSearchEngines**: {{< version 0.4.3 >}} if `true`, the content asks search engines not to index it and is left out of the sitemap (see [Search Engines and robots.txt](../theme-documentation-basics#robots)).
 * **twemoji**: {{< version 0.2.0 >}} if `true`, the content will enable the twemoji.
-* **lightgallery**: if `true`, images in the content will be shown as the gallery. {{< version 0.4.3 changed >}} lightGallery is loaded only on pages whose content links an image to the gallery (an image with a title or a caption), so enabling it for the whole site costs nothing on other pages.
+* **lightgallery**: if `true`, images in the content will be shown as the gallery.
 * **ruby**: {{< version 0.2.0 >}} if `true`, the content will enable the [ruby extended syntax](#ruby).
 * **fraction**: {{< version 0.2.0 >}} if `true`, the content will enable the [fraction extended syntax](#fraction).
 * **fontawesome**: {{< version 0.2.0 >}} if `true`, the content will enable the [Font Awesome extended syntax](#fontawesome).
-* **linkToMarkdown**: if `true`, the footer of the content will be shown the link to the original Markdown file.
-* **linkToCanonical**: {{< version 0.4.3 >}} if `true`, a post with `canonicalURL` shows "Originally published at" and a link to it under its title.
+* **linkToMarkdown**: if `true`, the footer of the content will be shown the link to the orignal Markdown file.
 * **rssFullText**: {{< version 0.2.4 >}} if `true`, the full text content will be shown in RSS.
 
-* **toc**: {{< version 0.2.9 changed >}} the same as the `params.page.toc` part in the [site configuration](../theme-documentation-basics#site-configuration), including `enable`, `keepStatic` (whether to keep the static table of contents in front of the post) and `auto`.
-* **code**: {{< version 0.2.0 >}} the same as the `params.page.code` part in the [site configuration](../theme-documentation-basics#site-configuration), including `copy`, `maxShownLines`, `lineNos` / `wrap` (see [Code Blocks](#code-blocks)) and `render.goat` / `render.mermaid` (see [Diagrams](#diagrams)).
-* **mermaid**: {{< version 0.4.2 >}} the same as the `params.page.mermaid` part in the [site configuration](../theme-documentation-basics#site-configuration), including `renderer` (see [Diagrams](#diagrams)).
+* **toc**: {{< version 0.2.9 changed >}} the same as the `params.page.toc` part in the [site configuration](../theme-documentation-basics#site-configuration).
+* **code**: {{< version 0.2.0 >}} the same as the `params.page.code` part in the [site configuration](../theme-documentation-basics#site-configuration).
 * **math**: {{< version 0.2.0 changed >}} the same as the `params.page.math` part in the [site configuration](../theme-documentation-basics#site-configuration).
 * **mapbox**: {{< version 0.2.0 >}} the same as the `params.page.mapbox` part in the [site configuration](../theme-documentation-basics#site-configuration).
 * **share**: the same as the `params.page.share` part in the [site configuration](../theme-documentation-basics#site-configuration).
-* **comment**: {{< version 0.2.0 changed >}} the same as the `params.page.comment` part in the [site configuration](../theme-documentation-basics#site-configuration). {{< version 0.4.2 >}} Set `comment.mastodon.url` to the URL of the post whose replies are the comments of this page (see [Mastodon comments](../theme-documentation-basics#site-configuration)). {{< version 0.4.3 >}} `comment.type` chooses the one comment system of this page, `comment: true` shows the comments of the site on this page and `comment: false` hides them.
+* **comment**: {{< version 0.2.0 changed >}} the same as the `params.page.comment` part in the [site configuration](../theme-documentation-basics#site-configuration).
 * **library**: {{< version 0.2.7 >}} the same as the `params.page.library` part in the [site configuration](../theme-documentation-basics#site-configuration).
 * **seo**: {{< version 0.2.10 >}} the same as the `params.page.seo` part in the [site configuration](../theme-documentation-basics#site-configuration).
-
-{{< admonition tip "Update lastmod automatically" >}}
-The theme shows `lastmod` as the "Updated on" date at the end of a page, and uses it in the sitemap and structured data.
-Instead of setting it by hand, set `enableGitInfo = true` in the site configuration:
-Hugo then uses the date of the last Git commit that changed the content file, ahead of `lastmod` in the front matter.
-To change that order, configure [front matter dates](https://gohugo.io/configuration/front-matter/#dates) in Hugo.
-Hugo uses the first source that has a date. This order lets `lastmod` in the front matter win over the Git date,
-and falls back to the file's modification time for files Git does not track:
-
-```toml
-[frontmatter]
-  lastmod = ["lastmod", ":git", ":fileModTime", ":default"]
-```
-
-Put `":fileModTime"` first to always use the file's modification time instead.
-
-Commit dates need the Git history: when a build service clones only the latest commit,
-every page gets that commit's date. With GitHub Actions, set `fetch-depth: 0` for `actions/checkout`.
-{{< /admonition >}}
 
 {{< admonition tip >}}
 {{< version 0.2.10 >}}
@@ -259,22 +182,6 @@ resources:
 - name: featured-image-preview
   src: featured-image-preview.jpg
 ```
-{{< /admonition >}}
-
-{{< admonition note "Images for Open Graph, Twitter Cards and SEO" >}}
-{{< version 0.4.1 changed >}}
-
-The images shown when a page is shared on social networks, and the images in its structured data,
-come from the first of these that is set:
-
-1. `seo.images` in the front matter
-2. `images` in the front matter
-3. the featured image: the `featured-image` resource or `featuredImage`, otherwise the `featured-image-preview` resource or `featuredImagePreview`
-4. an image in the page bundle whose name contains `feature`, `cover` or `thumbnail`
-5. `params.page.seo.images`, then `params.images`, then `params.seo.image` in the site configuration
-
-Each image can be a page resource, the path of a file under `assets/` or `static/`, or a URL.
-SVG images are left out of Open Graph and Twitter Cards because social networks cannot show them.
 {{< /admonition >}}
 
 ## 3 Content Summaries
@@ -315,12 +222,10 @@ You may add the `<!--more-->` summary divider at the start of the article. Keep 
 
 Because there are multiple ways in which a summary can be specified it is useful to understand the order. It is as follows:
 
-1. If there is a `<!--more-->` summary divider present in the article with content before it, the text up to the divider will be provided as per the manual summary split method.
-2. Otherwise, if there is a summary variable in the article front matter, the value of the variable will be provided as per the front matter summary method.
-3. Otherwise, if there is no `<!--more-->` summary divider, the text at the start of the article will be provided as per the automatic summary split method.
-4. If the summary is still empty (for example, a `<!--more-->` divider with no content before it and no `summary` in the front matter), the `description` will be used as the summary.
-
-In other words, the `description` is only a fallback: a `summary` in the front matter takes precedence over it, even if the article starts with an empty `<!--more-->` divider.
+1. If there is a `<!--more-->` summary divider present in the article but no content is before the divider, the description will be used as the summary.
+2. If there is a `<!--more-->` summary divider present in the article the text up to the divider will be provided as per the manual summary split method.
+3. If there is a summary variable in the article front matter the value of the variable will be provided as per the front matter summary method.
+4. The text at the start of the article will be provided as per the automatic summary split method.
 
 {{< admonition >}}
 It is not recommended to include rich text block elements in the summary, which will cause typographic errors. Such as code blocks, pictures, tables, etc.
@@ -334,40 +239,7 @@ This part is shown in the [basic markdown syntax page](../basic-markdown-syntax/
 
 **LoveIt** theme has some extended syntax elements for you to write articles.
 
-### Code Blocks {#code-blocks}
-
-{{< version 0.4.2 >}} The header of a code block has two buttons that let readers show or hide the line numbers and wrap or unwrap long lines.
-A highlighted button means the feature is on.
-
-The `lineNos` and `wrap` options set the state of a code block when the page loads.
-A code block option overrides the front matter of the page (`code.lineNos` / `code.wrap`),
-which overrides `lineNos` / `wrap` under `[params.page.code]` in your [site configuration](../theme-documentation-basics#site-configuration).
-By default, line numbers are hidden and long lines are not wrapped.
-
-````markdown
-```bash {lineNos=true wrap=true}
-echo "a long line that wraps instead of scrolling"
-```
-````
-
-The rendered output looks like this:
-
-```bash {lineNos=true wrap=true}
-echo "a long line that wraps instead of scrolling: the quick brown fox jumps over the lazy dog, the quick brown fox jumps over the lazy dog"
-```
-
-The [`highlight` shortcode](../theme-documentation-built-in-shortcodes#3-highlight) takes the same options in its options string, such as `"lineNos=true,wrap=true"`.
-
 ### Diagrams
-
-The `goat` and `mermaid` code blocks are rendered as diagrams by default.
-Set `goat = false` or `mermaid = false` under `[params.page.code.render]` in your [site configuration](../theme-documentation-basics#site-configuration)
-(or `code.render.goat` / `code.render.mermaid` in the front matter of a page) to turn the corresponding code block render hook off.
-The code block then falls back to a plain code block.
-
-{{< version 0.4.2 changed >}} Mermaid diagrams are rendered with [Pele](https://pele.run) by default.
-Set `renderer = "mermaid"` under `[params.page.mermaid]` (or `mermaid.renderer` in the front matter) to render them with the Mermaid library,
-see the [mermaid shortcode](../theme-documentation-mermaid-shortcode#renderer) for the differences.
 
 #### GoAT Diagrams (ASCII)
 
@@ -394,35 +266,6 @@ graph TD
     F --> B
 ```
 
-### Alerts {#alerts}
-
-{{< version 0.4.0 >}}
-
-A blockquote that starts with an alert type is rendered in the same style as the [`admonition` shortcode](../theme-documentation-extended-shortcodes/#4-admonition),
-and accepts the same types.
-
-```markdown
-> [!NOTE]
-> An alert with the default title.
-
-> [!TIP] A custom title
-> An alert with a custom title.
-
-> [!WARNING]- Collapsed by default
-> Add `-` after the type to collapse the alert, or `+` to keep it open.
-```
-
-The rendered output looks like this:
-
-> [!NOTE]
-> An alert with the default title.
-
-> [!TIP] A custom title
-> An alert with a custom title.
-
-> [!WARNING]- Collapsed by default
-> Add `-` after the type to collapse the alert, or `+` to keep it open.
-
 ### Emoji Support
 
 This part is shown in the [emoji support page](../emoji-support/).
@@ -433,7 +276,7 @@ This part is shown in the [emoji support page](../emoji-support/).
 
 **LoveIt** theme supports mathematical formulas based on [$\KaTeX$](https://katex.org/).
 
-Set the property `enable = true` under `[params.page.math]` in your [site configuration](../theme-documentation-basics#site-configuration)
+Set the property `enable = true` under `[params.math]` in your [site configuration](../theme-documentation-basics#site-configuration)
 and the property `math: true` of the article front matter to enable the automatic rendering of mathematical formulas.
 **$\KaTeX$** automatically renders formulas based on **specific delimiters**.
 
@@ -593,7 +436,7 @@ You can add more inline and block delimiters in your [site configuration](../the
 
 By the extension, when selecting and copying $\KaTeX$ rendered elements, copies their $\LaTeX$ source to the clipboard.
 
-Copy-tex is on by default when math is enabled. Set the property `copyTex = false` under `[params.page.math]` in your [site configuration](../theme-documentation-basics#site-configuration) to disable it.
+Set the property `copyTex = true` under `[params.math]` in your [site configuration](../theme-documentation-basics#site-configuration) to enable Copy-tex.
 
 Select and copy the formula rendered in the previous section, and you can find that the copied content is the $\LaTeX$ source code.
 
@@ -603,7 +446,7 @@ Select and copy the formula rendered in the previous section, and you can find t
 
 By the extension, you can write beautiful chemical equations easily in the article.
 
-mhchem is on by default when math is enabled. Set the property `mhchem = false` under `[params.page.math]` in your [site configuration](../theme-documentation-basics#site-configuration) to disable it.
+Set the property `mhchem = true` under `[params.math]` in your [site configuration](../theme-documentation-basics#site-configuration) to enable mhchem.
 
 ```markdown
 $$ \ce{CO2 + C -> 2 CO} $$
@@ -619,11 +462,11 @@ $$ \ce{Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-} $$
 
 #### Server-side Rendering
 
-{{< version 0.4.0 >}}
+{{< version 1.0.0 >}}
 
 **LoveIt** theme also provides a [passthrough render hook](https://gohugo.io/render-hooks/passthrough/),
 which renders formulas into HTML at build time with Hugo's [`transform.ToMath`](https://gohugo.io/functions/transform/tomath/).
-These formulas need neither the extra escape characters above nor JavaScript: when `[params.page.math]` is disabled, pages that contain them only load the $\KaTeX$ stylesheet.
+These formulas need neither the extra escape characters above nor JavaScript: when `[params.math]` is disabled, pages that contain them only load the $\KaTeX$ stylesheet.
 
 Hugo does not read the `markup` configuration from themes, so enable the Goldmark passthrough extension in your own [site configuration](../theme-documentation-basics#site-configuration):
 
@@ -636,7 +479,7 @@ Hugo does not read the `markup` configuration from themes, so enable the Goldmar
 ```
 
 {{< admonition note >}}
-Formulas between these delimiters are rendered on the server whether or not `[params.page.math]` is enabled,
+Formulas between these delimiters are rendered on the server whether or not `[params.math]` is enabled,
 and an invalid formula stops the build with its position.
 {{< /admonition >}}
 
@@ -668,7 +511,7 @@ The rendered output looks like this:
 
 [Light]/[Dark]
 
-[99]/[100]
+[90]/[100]
 
 ### Font Awesome {#fontawesome}
 

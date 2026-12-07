@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "ప్రధాన కంటెంట్‌కు వెళ్లండి"
-
 [backToTop]
 other = "పైకి"
 
@@ -46,18 +43,6 @@ other = "భాష ఎంపిక"
 
 [switchTheme]
 other = "నేపథ్యాన్ని మార్చండి"
-
-[themeAuto]
-other = "స్వయంచాలకం"
-
-[themeLight]
-other = "లైట్"
-
-[themeDark]
-other = "డార్క్"
-
-[menu]
-other = "మెనూ"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -81,30 +66,6 @@ other = "en"
 
 [walineLang]
 other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "వ్యాఖ్యానించడానికి Mastodon లేదా మరొక ఫెడివర్స్ ఖాతా నుండి {{ .Post }} ప్రత్యుత్తరం ఇవ్వండి."
-
-[mastodonPost]
-other = "ఈ పోస్ట్‌కు"
-
-[mastodonLoading]
-other = "వ్యాఖ్యలు లోడ్ అవుతున్నాయి…"
-
-[mastodonEmpty]
-other = "ఇంకా వ్యాఖ్యలు లేవు."
-
-[mastodonError]
-other = "వ్యాఖ్యలను లోడ్ చేయలేకపోయాము."
-
-[mastodonSensitive]
-other = "సున్నితమైన కంటెంట్"
-
-[mastodonAttachment]
-other = "జోడింపు"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -123,20 +84,12 @@ other = "రద్దు"
 [noResultsFound]
 other = "ఎటువంటి ఫలితాలు లభించలేదు"
 
-[searchResults]
-other = "శోధన ఫలితాలు"
-
-[searchSlashShortcut]
-other = "శోధనను తెరవడానికి / నొక్కండి"
+[lunrLanguageCode]
+# not supported
+other = "te"
 
 [copyToClipboard]
 other = "క్లిప్‌బోర్డ్‌కు కాపీ చేయండి"
-
-[codeLineNumbers]
-other = "పంక్తి సంఖ్యలు"
-
-[codeWrap]
-other = "పంక్తులను చుట్టు"
 
 [cookieconsentMessage]
 other = "ఈ వెబ్‌సైట్ మీ అనుభవాన్ని మెరుగుపరచడానికి కుకీలను ఉపయోగిస్తుంది."
@@ -146,15 +99,6 @@ other = "అర్థమైంది"
 
 [cookieconsentLink]
 other = "మరింత తెలుసుకోండి"
-
-[zoomIn]
-other = "జూమ్ ఇన్ చేయండి"
-
-[zoomOut]
-other = "జూమ్ అవుట్ చేయండి"
-
-[resetZoom]
-other = "జూమ్‌ను రీసెట్ చేయండి"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -183,9 +127,6 @@ other = "{{ .Count }} నిమిషాలు"
 [views]
 other = "వీక్షణలు"
 
-[comments]
-other = "వ్యాఖ్యలు"
-
 [author]
 other = "రచయత"
 
@@ -195,23 +136,14 @@ other = "{{ .Date }} న నవీకరించబడింది"
 [readMarkdown]
 other = "మార్క్‌డౌన్ చదవండి"
 
-[originallyPublishedAt]
-other = "మొదట {{ .Link }}లో ప్రచురించబడింది"
-
 [back]
 other = "పూర్వం"
 
 [home]
 other = "ప్రథమ"
 
-[pages]
-other = "పేజీలు"
-
 [readMore]
 other = "ఇంకా చదవండి"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -272,14 +204,4 @@ other = "మార్చబడింది"
 
 [deleted]
 other = "తొలగించిన"
-
-[deprecated]
-other = "కాలం చెల్లినది"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "ఎంచుకోబడింది"
-
-[taskUnchecked]
-other = "ఎంచుకోబడలేదు"

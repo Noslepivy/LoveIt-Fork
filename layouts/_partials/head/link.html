@@ -5,7 +5,7 @@
     {{- with .Site.Params.app.svgFavicon -}}
         <link rel="icon" href="{{ . }}">
     {{- else -}}
-        <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}" />
+        <link rel="shortcut icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}" />
         <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
         <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
     {{- end -}}
@@ -16,25 +16,7 @@
     <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 {{- end -}}
 
-{{- with partial "function/canonical.html" . -}}
-    {{- if eq . $.Permalink -}}
-        <link rel="canonical" href="{{ . }}" />
-    {{- else -}}
-        {{- /* canonicalURL as written, with HTML escaping only: function/canonical.html accepts no character that needs other escaping. */ -}}
-        <link rel="canonical" {{ htmlEscape . | printf `href="%s"` | safeHTMLAttr }} />
-    {{- end -}}
-{{- end -}}
-{{- /* The authors of the page that have a URL (see function/authors.html).
-    A page that is no post has the author of the site, as the WebSite of the home page in head/seo.html. */ -}}
-{{- $authorURLs := slice -}}
-{{- range dict "Page" . "Params" (cond .IsPage (.Scratch.Get "params" | default dict) dict) | partial "function/authors.html" -}}
-    {{- with .url -}}
-        {{- if not (in $authorURLs .) -}}
-            {{- $authorURLs = $authorURLs | append . -}}
-            <link rel="author" href="{{ . }}" />
-        {{- end -}}
-    {{- end -}}
-{{- end -}}
+<link rel="canonical" href="{{ .Permalink }}" />
 {{- if .PrevInSection -}}
     <link rel="prev" href="{{ .PrevInSection.Permalink }}" />
 {{- end -}}
@@ -42,43 +24,28 @@
     <link rel="next" href="{{ .NextInSection.Permalink }}" />
 {{- end -}}
 
-{{- /* The Markdown version of the page, for clients that read Markdown instead of HTML */ -}}
-{{- with .OutputFormats.Get "markdown" -}}
-    <link rel="alternate" href="{{ .Permalink }}" type="text/markdown" title="{{ $.Title | default $.Site.Title }}">
-{{- end -}}
-
-{{- /* llms.txt of the language, when "llms" is in the outputs of home and Hugo publishes it */ -}}
-{{- with .Site.Home.OutputFormats.Get "llms" -}}
-    {{- if partialCached "function/published.html" $.Site.Home $.Site.Language.Lang -}}
-        <link rel="describedby" href="{{ .Permalink }}">
-    {{- end -}}
-{{- end -}}
-
 {{- with .OutputFormats.Get "RSS" -}}
     <link rel="alternate" href="{{ .RelPermalink }}" type="application/rss+xml" title="{{ $.Site.Title }}">
     <link rel="feed" href="{{ .RelPermalink }}" type="application/rss+xml" title="{{ $.Site.Title }}">
 {{- end -}}
 
-{{- /* The prebuilt stylesheet, or one compiled with Dart Sass when the site changes the theme styles. */ -}}
-{{- /* They have their own paths: Hugo publishes an unchanged resource once, so in a server that */ -}}
-{{- /* switches back to the prebuilt one, a shared path would keep serving the compiled one. */ -}}
-{{- $changed := partialCached "function/style-changed.html" . "style" -}}
-{{- if $changed -}}
-    {{- $toCSS := dict "targetPath" "css/style.custom.min.css" "outputStyle" "compressed" "enableSourceMap" hugo.IsDevelopment -}}
-    {{- $why := delimit $changed ", " | printf "the site changes these files of the theme styles: %s" -}}
-    {{- dict "Source" "css/style.scss" "Path" "css/style.scss" "ToCSS" $toCSS "Why" $why "Fingerprint" $fingerprint | partial "plugin/style.html" -}}
-{{- else -}}
-    {{- dict "Source" "css/dist/style.min.css" "TargetPath" "css/style.min.css" "Fingerprint" $fingerprint | partial "plugin/style.html" -}}
-{{- end -}}
+{{- /* style.min.css */ -}}
+{{- $options := dict "Source" "css/style.scss" "Fingerprint" $fingerprint -}}
+{{- $toCSS := dict "targetPath" "css/style.min.css" "outputStyle" "compressed" "enableSourceMap" hugo.IsDevelopment -}}
+{{- $options = dict "Context" . "ToCSS" $toCSS | merge $options -}}
+{{- partial "plugin/style.html" $options -}}
 
-{{- /* Font Awesome, only for content and configured HTML that use its classes */ -}}
-{{- if partial "function/fontawesome-css.html" . -}}
-    {{- $source := $cdn.fontawesomeFreeCSS | default "lib/fontawesome-free/css/all.min.css" -}}
-    {{- $options := dict "Source" $source "Fingerprint" $fingerprint "Preload" true -}}
-    {{- partial "plugin/style.html" $options -}}
-    {{- if not $cdn.fontawesomeFreeCSS -}}
-        {{- range resources.Match "lib/fontawesome-free/webfonts/*" -}}
-            {{- .Publish -}}
-        {{- end -}}
+{{- /* Font Awesome */ -}}
+{{- $source := $cdn.fontawesomeFreeCSS | default "lib/fontawesome-free/css/all.min.css" -}}
+{{- $options := dict "Source" $source "Fingerprint" $fingerprint "Preload" true -}}
+{{- partial "plugin/style.html" $options -}}
+{{- if not $cdn.fontawesomeFreeCSS -}}
+    {{- range resources.Match "lib/fontawesome-free/webfonts/*" -}}
+        {{- .Publish -}}
     {{- end -}}
 {{- end -}}
+
+{{- /* Animate.css */ -}}
+{{- $source := $cdn.animateCSS | default "lib/animate/animate.min.css" -}}
+{{- $options := dict "Source" $source "Fingerprint" $fingerprint "Preload" true -}}
+{{- partial "plugin/style.html" $options -}}

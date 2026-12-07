@@ -2,14 +2,12 @@
 {{- $fingerprint := .Scratch.Get "fingerprint" -}}
 {{- $comment := .Scratch.Get "comment" | default dict -}}
 {{- $commentConfig := dict -}}
-{{- /* The one comment system of the page, chosen by function/comment.html. */ -}}
-{{- $type := $comment.type | default "" -}}
 
-{{- if $type -}}
+{{- if $comment.enable -}}
     <div id="comments">
         {{- /* Disqus Comment System */ -}}
         {{- $disqus := $comment.disqus | default dict -}}
-        {{- if eq $type "disqus" -}}
+        {{- if $disqus.enable -}}
             <div id="disqus_thread" class="comment"></div>
             {{- $source := printf "https://%v.disqus.com/embed.js" $disqus.shortname -}}
             {{- dict "Source" $source "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
@@ -20,7 +18,7 @@
 
         {{- /* Gitalk Comment System */ -}}
         {{- $gitalk := $comment.gitalk | default dict -}}
-        {{- if eq $type "gitalk" -}}
+        {{- if $gitalk.enable -}}
             <div id="gitalk" class="comment"></div>
             {{- $source := $cdn.gitalkCSS | default "lib/gitalk/gitalk.css" -}}
             {{- dict "Source" $source "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
@@ -34,9 +32,10 @@
 
         {{- /* Valine Comment System */ -}}
         {{- $valine := $comment.valine | default dict -}}
-        {{- if eq $type "valine" -}}
+        {{- if $valine.enable -}}
             <div id="valine" class="comment"></div>
-            {{- dict "Source" "lib/valine/valine.css" "Minify" true | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
+            {{- $options := dict "targetPath" "lib/valine/valine.min.css" "outputStyle" "compressed" -}}
+            {{- dict "Source" "lib/valine/valine.scss" "ToCSS" $options | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
             {{- $source := $cdn.valineJS | default "lib/valine/Valine.min.js" -}}
             {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
             {{- $commentConfig = dict "el" "#valine" "appId" $valine.appId "appKey" $valine.appKey "lang" ($valine.lang | default (T "valineLang")) "visitor" $valine.visitor "recordIP" $valine.recordIP "placeholder" ($valine.placeholder | default (T "valinePlaceholder")) "highlight" (ne $valine.highlight false) "enableQQ" $valine.enableQQ | dict "valine" | merge $commentConfig -}}
@@ -60,7 +59,7 @@
 
         {{- /* Facebook Comment System */ -}}
         {{- $facebook := $comment.facebook | default dict -}}
-        {{- if eq $type "facebook" -}}
+        {{- if $facebook.enable -}}
             <div id="fb-root" class="comment"></div>
             <div
                 class="fb-comments"
@@ -77,7 +76,7 @@
 
         {{- /* Telegram Comments System */ -}}
         {{- $telegram := $comment.telegram | default dict -}}
-        {{- if eq $type "telegram" -}}
+        {{- if $telegram.enable -}}
             <div id="telegram-comments" class="comment">
                 {{- $attr := printf `data-comments-app-website="%v"` $telegram.siteID -}}
                 {{- $attr = printf `%v data-limit="%v"` $attr ($telegram.limit | default 5) -}}
@@ -105,7 +104,7 @@
 
         {{- /* Commento Comment System */ -}}
         {{- $commento := $comment.commento | default dict -}}
-        {{- if eq $type "commento" -}}
+        {{- if $commento.enable -}}
             <div id="commento" class="comment"></div>
             {{- dict "Source" "https://cdn.commento.io/js/commento.js" "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
             <noscript>
@@ -115,7 +114,7 @@
 
         {{- /* utterances Comment System */ -}}
         {{- $utterances := $comment.utterances | default dict -}}
-        {{- if eq $type "utterances" -}}
+        {{- if $utterances.enable -}}
             <div id="utterances" class="comment"></div>
             {{- $commentConfig = dict "repo" $utterances.repo | dict "utterances" | merge $commentConfig -}}
             {{- $commentConfig = $utterances.issueTerm | default "pathname" | dict "issueTerm" | dict "utterances" | merge $commentConfig -}}
@@ -129,7 +128,7 @@
 
         {{- /* giscus Comment System */ -}}
         {{- $giscus := $comment.giscus | default dict -}}
-        {{- if eq $type "giscus" -}}
+        {{- if $giscus.enable -}}
             <div id="giscus" class="comment"></div>
             {{- $commentConfig = dict "repo" $giscus.repo | dict "giscus" | merge $commentConfig -}}
             {{- $commentConfig = dict "repoId" $giscus.repoId | dict "giscus" | merge $commentConfig -}}
@@ -150,190 +149,19 @@
 
         {{- /* Waline Comment System */ -}}
         {{- $waline := $comment.waline | default dict -}}
-        {{- if eq $type "waline" -}}
+        {{- if $waline.enable -}}
             <div id="waline" class="comment"></div>
             {{- $source := $cdn.walineCSS | default "lib/waline/waline.css" -}}
             {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
             {{- $source := $cdn.walineJS | default "lib/waline/waline.umd.js" -}}
             {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
-            {{- $commentConfig = dict "el" "#waline" "serverURL" $waline.serverURL "lang" ($waline.lang | default (T "walineLang")) "dark" "body[theme=dark]" "pageview" (eq $waline.pageview true) "comment" (eq $waline.comment true) | dict "waline" | merge $commentConfig -}}
+            {{- $commentConfig = dict "el" "#waline" "serverURL" $waline.serverURL "lang" ($waline.lang | default (T "walineLang")) "dark" "body[theme=dark]" | dict "waline" | merge $commentConfig -}}
             {{- with $waline.emoji -}}
                 {{- $commentConfig = dict "emoji" . | dict "waline" | merge $commentConfig -}}
             {{- end -}}
             <noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://waline.js.org/">Waline</a>.
             </noscript>
-        {{- end -}}
-
-        {{- /* Twikoo Comment System */ -}}
-        {{- $twikoo := $comment.twikoo | default dict -}}
-        {{- if eq $type "twikoo" -}}
-            {{- /* function/comment.html warns about an empty envId and leaves the comments out. */ -}}
-            {{- $envId := $twikoo.envId | default "" | printf "%v" | strings.TrimSpace -}}
-            {{- if $envId -}}
-                {{- /* Twikoo renders a "#twikoo" element of its own in this one. */ -}}
-                <div id="tcomment" class="comment"></div>
-                {{- /* An envId that is not an http(s) URL is a Tencent CloudBase environment, which needs the build with its SDK. */ -}}
-                {{- $source := $cdn.twikooJS | default "lib/twikoo/twikoo.min.js" -}}
-                {{- if not (findRE `^https?://` $envId) -}}
-                    {{- $source = $cdn.twikooAllJS | default "lib/twikoo/twikoo.all.min.js" -}}
-                {{- end -}}
-                {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
-                {{- $config := dict "el" "#tcomment" "envId" $envId "lang" ($twikoo.lang | default (T "twikooLang")) -}}
-                {{- /* Twikoo imports the translations other than English and Simplified Chinese from "<localeBaseUrl>/locales/<lang>.js". */ -}}
-                {{- /* The script is a path, a URL or a script tag (as the CDN data files allow), whose src is used. */ -}}
-                {{- $tag := strings.HasPrefix $source "<script" -}}
-                {{- $src := $source -}}
-                {{- if $tag -}}
-                    {{- $src = index (findRESubmatch `\ssrc\s*=\s*["']?([^"'\s>]+)` $source 1 | default (slice (slice "" ""))) 0 1 | htmlUnescape -}}
-                {{- end -}}
-                {{- $url := dict -}}
-                {{- with try (urls.Parse $src) -}}
-                    {{- if not .Err -}}
-                        {{- $url = .Value -}}
-                    {{- end -}}
-                {{- end -}}
-                {{- $path := $url.EscapedPath | default "" -}}
-                {{- $base := "" -}}
-                {{- if $url.Host -}}
-                    {{- /* The directory of the script, as written (percent-encoded, empty segments kept), without its query or fragment. */ -}}
-                    {{- $base = printf "//%v%v" $url.Host (replaceRE `/[^/]*$` "" $path) -}}
-                    {{- with $url.Scheme -}}
-                        {{- $base = printf "%v:%v" . $base -}}
-                    {{- end -}}
-                {{- else if $tag -}}
-                    {{- /* A script tag with a path from the site root: the directory of that path. */ -}}
-                    {{- /* With a relative path, Twikoo finds the translations next to the script on the page. */ -}}
-                    {{- if strings.HasPrefix $path "/" -}}
-                        {{- $base = replaceRE `/[^/]*$` "" $path | default "/." -}}
-                    {{- end -}}
-                {{- else -}}
-                    {{- /* A script served from the site (any local path, as plugin/script.html resolves it) */ -}}
-                    {{- /* is deployed with the bundled translations and the license notice of Twikoo. */ -}}
-                    {{- $license := resources.Get "lib/twikoo/LICENSE" -}}
-                    {{- $license.Publish -}}
-                    {{- range resources.Match "lib/twikoo/locales/*.js" -}}
-                        {{- .Publish -}}
-                    {{- end -}}
-                    {{- $base = $license.RelPermalink | path.Dir -}}
-                {{- end -}}
-                {{- with $base -}}
-                    {{- /* Twikoo drops the trailing slashes of the base, so an empty last segment is kept with "/." after it (which URL resolution removes). */ -}}
-                    {{- if strings.HasSuffix . "/" -}}
-                        {{- $base = printf "%v/." . -}}
-                    {{- end -}}
-                    {{- $config = dict "localeBaseUrl" $base | merge $config -}}
-                {{- end -}}
-                {{- with $twikoo.region -}}
-                    {{- $config = dict "region" . | merge $config -}}
-                {{- end -}}
-                {{- $commentConfig = dict "twikoo" $config | merge $commentConfig -}}
-                <noscript>
-                    Please enable JavaScript to view the comments powered by <a href="https://twikoo.js.org/">Twikoo</a>.
-                </noscript>
-            {{- end -}}
-        {{- end -}}
-
-        {{- /* Mastodon (Fediverse) Comment System: the replies to a post, read from the Mastodon API */ -}}
-        {{- $mastodon := $comment.mastodon | default dict -}}
-        {{- if and (eq $type "mastodon") $mastodon.url -}}
-            {{- /* A URL that does not parse (such as one with a bad %-escape) warns like any other bad URL. */ -}}
-            {{- $url := dict -}}
-            {{- with try (urls.Parse $mastodon.url) -}}
-                {{- if not .Err -}}
-                    {{- $url = .Value -}}
-                {{- end -}}
-            {{- end -}}
-            {{- $id := path.Base (strings.TrimSuffix "/" ($url.Path | default "")) -}}
-            {{- if and (eq $url.Scheme "https") $url.Host (findRE `^[0-9A-Za-z]+$` $id) -}}
-                <div id="mastodon" class="comment">
-                    {{- $post := printf `<a href="%v" rel="noopener noreferrer" target="_blank">%v</a>` ($mastodon.url | htmlEscape) (T "mastodonPost") -}}
-                    <p class="mastodon-prompt">{{ dict "Post" $post | T "mastodonPrompt" | safeHTML }}</p>
-                    <p class="mastodon-status" role="status"></p>
-                    <ol class="mastodon-replies" hidden></ol>
-                </div>
-                {{- $bundled := resources.Get "lib/dompurify/purify.min.js" -}}
-                {{- $script := dict "Source" ($cdn.dompurifyJS | default "lib/dompurify/purify.min.js") "Fingerprint" $fingerprint -}}
-                {{- /* The CDN data files point at the bundled version, so the bundled file's digest checks the CDN copy. */ -}}
-                {{- $version := index (findRESubmatch `DOMPurify (\d+\.\d+\.\d+)` $bundled.Content 1) 0 1 -}}
-                {{- if and $fingerprint $cdn.dompurifyJS (strings.HasSuffix $cdn.dompurifyJS (printf "/dompurify@%v/dist/purify.min.js" $version)) -}}
-                    {{- $script = dict "Integrity" ($bundled | fingerprint $fingerprint).Data.Integrity "Crossorigin" true | merge $script -}}
-                {{- end -}}
-                {{- dict "Scratch" .Scratch "Data" $script | partial "scratch/script.html" -}}
-                {{- $i18n := dict "loading" (T "mastodonLoading") "empty" (T "mastodonEmpty") "error" (T "mastodonError") "author" (T "author") "sensitive" (T "mastodonSensitive") "attachment" (T "mastodonAttachment") -}}
-                {{- $commentConfig = dict "host" $url.Host "id" $id "i18n" $i18n | dict "mastodon" | merge $commentConfig -}}
-            {{- else -}}
-                {{- warnidf "loveit-mastodon-url" "The Mastodon comment URL %q of %q is not the https URL of a post, such as https://mastodon.social/@user/123456. The comments are not shown on this page." $mastodon.url .Path -}}
-            {{- end -}}
-        {{- end -}}
-
-        {{- /* Comentario Comment System: the <comentario-comments> web component of a self-hosted Comentario server */ -}}
-        {{- $comentario := $comment.comentario | default dict -}}
-        {{- if eq $type "comentario" -}}
-            {{- /* A URL that does not parse warns like any other bad URL. */ -}}
-            {{- $server := partial "function/server-url.html" $comentario.url -}}
-            {{- if $server -}}
-                <div id="comentario" class="comment">
-                    {{- /* The theme attribute follows the site theme; the script sets it before Comentario starts. */ -}}
-                    <comentario-comments
-                        {{- with $comentario.lang }} lang="{{ . }}"{{ end -}}
-                        {{- with $comentario.maxLevel }} max-level="{{ . }}"{{ end -}}
-                        {{- if eq $comentario.liveUpdate false }} live-update="false"{{ end -}}
-                        {{- /* Unless turned off, the comments use the fonts of the theme. */ -}}
-                        {{- if ne $comentario.noFonts false }} no-fonts="true"{{ end -}}
-                        {{- with $comentario.cssOverride }} css-override="{{ . }}"{{ end -}}
-                    ></comentario-comments>
-                </div>
-                {{- $source := printf "%v/comentario.js" $server -}}
-                {{- $commentConfig = dict "source" $source | dict "comentario" | merge $commentConfig -}}
-                <noscript>
-                    Please enable JavaScript to view the comments powered by <a href="https://comentario.app/">Comentario</a>.
-                </noscript>
-            {{- else -}}
-                {{- /* The URL is usually set for the whole site, so the message names no page and Hugo prints it once. */ -}}
-                {{- /* It does not quote the URL either, which could hold a password or a token. An empty URL warns */ -}}
-                {{- /* in function/comment.html. */ -}}
-                {{- warnidf "loveit-comentario-url" "The Comentario server URL (comment.comentario.url) is not the http(s) URL of a server with no user, query or fragment, such as https://comments.example.com. The Comentario comments are not shown on the pages that use it." -}}
-            {{- end -}}
-        {{- end -}}
-
-        {{- /* Remark42 Comment System: the embed widget of a self-hosted Remark42 server */ -}}
-        {{- $remark42 := $comment.remark42 | default dict -}}
-        {{- if eq $type "remark42" -}}
-            {{- $host := partial "function/server-url.html" $remark42.host -}}
-            {{- if $host -}}
-                {{- /* Remark42 shows the comments in an iframe that it adds to the element with the id "remark42". */ -}}
-                <div id="remark42" class="comment"></div>
-                {{- /* The remark_config of Remark42, with the theme set by the script. Remark42 keeps the comments */ -}}
-                {{- /* of a page by its URL, so each translation of a page has its own comments. */ -}}
-                {{- $config := dict "host" $host "site_id" ($remark42.siteId | default "remark" | printf "%v") "url" .Permalink "locale" ($remark42.locale | default (partialCached "function/remark42-locale.html" .Site .Site.Language.Lang) | printf "%v") -}}
-                {{- with .Title -}}
-                    {{- $config = dict "page_title" (plainify . | htmlUnescape) | merge $config -}}
-                {{- end -}}
-                {{- with $remark42.maxShownComments -}}
-                    {{- $config = dict "max_shown_comments" (int .) | merge $config -}}
-                {{- end -}}
-                {{- if eq $remark42.showEmailSubscription false -}}
-                    {{- $config = dict "show_email_subscription" false | merge $config -}}
-                {{- end -}}
-                {{- if eq $remark42.showRssSubscription false -}}
-                    {{- $config = dict "show_rss_subscription" false | merge $config -}}
-                {{- end -}}
-                {{- if eq $remark42.simpleView true -}}
-                    {{- $config = dict "simple_view" true | merge $config -}}
-                {{- end -}}
-                {{- if eq $remark42.noFooter true -}}
-                    {{- $config = dict "no_footer" true | merge $config -}}
-                {{- end -}}
-                {{- $commentConfig = dict "remark42" $config | merge $commentConfig -}}
-                <noscript>
-                    Please enable JavaScript to view the comments powered by <a href="https://remark42.com/">Remark42</a>.
-                </noscript>
-            {{- else -}}
-                {{- /* Like the Comentario URL, the message names no page and does not quote the URL. An empty URL */ -}}
-                {{- /* warns in function/comment.html. */ -}}
-                {{- warnidf "loveit-remark42-host" "The Remark42 server URL (comment.remark42.host) is not the http(s) URL of a server with no user, query or fragment, such as https://remark42.example.com. The Remark42 comments are not shown on the pages that use it." -}}
-            {{- end -}}
         {{- end -}}
     </div>
 {{- end -}}

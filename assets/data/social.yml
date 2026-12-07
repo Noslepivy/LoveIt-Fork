@@ -1,18 +1,18 @@
-# 001: GitHub
-github:
+# 001 Ko-fi
+kofi:
   Weight: 1
-  Prefix: https://github.com/
-  Title: GitHub
+  Title: Support me on Ko-fi!
+  Prefix: https://ko-fi.com/
   Icon:
-    Class: fab fa-github
+    Simpleicons: kofi
 
-# 002: LinkedIn
-linkedin:
+# 002: YouTube Legacy
+youtubelegacy:
   Weight: 2
-  Prefix: https://linkedin.com/in/
-  Title: LinkedIn
+  Prefix: https://www.youtube.com/
+  Title: My YouTube
   Icon:
-    Class: fab fa-linkedin
+    Class: fab fa-youtube
 
 # 003: X
 x:
@@ -65,13 +65,13 @@ gitlab:
   Icon:
     Class: fab fa-gitlab
 
-# 009: YouTube Legacy
-youtubelegacy:
+    # 009: GitHub
+github:
   Weight: 9
-  Prefix: https://www.youtube.com/user/
-  Title: YouTube
+  Prefix: https://github.com/
+  Title: My GitHub
   Icon:
-    Class: fab fa-youtube
+    Class: fab fa-github
 
 # 010: YouTube Custom
 youtubecustom:

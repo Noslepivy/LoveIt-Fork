@@ -2,9 +2,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "Skip to main content"
-
 [backToTop]
 other = "Back to Top"
 
@@ -45,24 +42,13 @@ other = "Select Language"
 
 [switchTheme]
 other = "Switch Theme"
-
-[themeAuto]
-other = "Auto"
-
-[themeLight]
-other = "Light"
-
-[themeDark]
-other = "Dark"
-
-[menu]
-other = "Menu"
 # === partials/header.html ===
 
 # === partials/footer.html ===
 [poweredBySome]
-other = "Powered by {{ .Hugo }} | Theme - {{ .Theme }}"
+other = "Powered by {{ .Hugo }} | Based on {{ .Theme }} | Source {{ .githubRepo }}"
 # === partials/footer.html ===
+
 
 # === partials/comment.html ===
 [valineLang]
@@ -79,30 +65,6 @@ other = "en"
 
 [walineLang]
 other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Reply to {{ .Post }} from a Mastodon or other Fediverse account to comment."
-
-[mastodonPost]
-other = "this post"
-
-[mastodonLoading]
-other = "Loading comments…"
-
-[mastodonEmpty]
-other = "No comments yet."
-
-[mastodonError]
-other = "The comments could not be loaded."
-
-[mastodonSensitive]
-other = "Sensitive content"
-
-[mastodonAttachment]
-other = "Attachment"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -121,20 +83,11 @@ other = "Cancel"
 [noResultsFound]
 other = "No results found"
 
-[searchResults]
-other = "Search results"
-
-[searchSlashShortcut]
-other = "Press / to open search"
+[lunrLanguageCode]
+other = "en"
 
 [copyToClipboard]
 other = "Copy to clipboard"
-
-[codeLineNumbers]
-other = "Line numbers"
-
-[codeWrap]
-other = "Wrap lines"
 
 [cookieconsentMessage]
 other = "This website uses Cookies to improve your experience."
@@ -144,15 +97,6 @@ other = "Got it!"
 
 [cookieconsentLink]
 other = "Learn more"
-
-[zoomIn]
-other = "Zoom in"
-
-[zoomOut]
-other = "Zoom out"
-
-[resetZoom]
-other = "Reset zoom"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -181,9 +125,6 @@ other = "{{ .Count }} minutes"
 [views]
 other = "views"
 
-[comments]
-other = "comments"
-
 [author]
 other = "Author"
 
@@ -193,24 +134,14 @@ other = "Updated on {{ .Date }}"
 [readMarkdown]
 other = "Read Markdown"
 
-[originallyPublishedAt]
-other = "Originally published at {{ .Link }}"
-
 [back]
 other = "Back"
 
 [home]
 other = "Home"
 
-# Heading of the pages outside any section in llms.txt
-[pages]
-other = "Pages"
-
 [readMore]
 other = "Read More"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -275,10 +206,3 @@ other = "DELETED"
 [deprecated]
 other = "DEPRECATED"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "Checked"
-
-[taskUnchecked]
-other = "Unchecked"

@@ -1,14 +1,30 @@
 {{- partial "init.html" . -}}
-{{- $language := partialCached "function/language.html" .Site .Site.Language.Lang -}}
 
 <!DOCTYPE html>
-<html lang="{{ $language.locale }}" dir="{{ $language.direction }}">
+<html lang="{{ (partialCached "function/language.html" .Site .Site.Language.Lang).locale }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        {{- with partial "function/robots.html" . }}
-        <meta name="robots" content="{{ . }}">
-        {{- end }}
+        {{- $theme := .Site.Params.defaulttheme -}}
+        <script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || '{{ $theme }}';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            let appliedTheme = isDark ? 'dark' : 'light';
+            document.documentElement.setAttribute('theme', appliedTheme);
+            document.documentElement.setAttribute('cfg-theme', theme);
+            document.documentElement.style.colorScheme = appliedTheme;
+            if (document.body) {
+              document.body.setAttribute('theme', appliedTheme);
+              document.body.setAttribute('cfg-theme', theme);
+            }
+          }
+
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
+        <meta name="robots" content="noodp" />
         <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
 
         {{- partial "head/meta.html" . -}}
@@ -16,29 +32,14 @@
         {{- partial "head/seo.html" . -}}
     </head>
     <body data-header-desktop="{{ .Site.Params.header.desktopMode }}" data-header-mobile="{{ .Site.Params.header.mobileMode }}"{{ if not (partial "function/searchable.html" .) }} data-pagefind-ignore="all"{{ end }}>
-        {{- /* Check theme isDark before body rendering */ -}}
-        {{- $theme := .Site.Params.defaulttheme -}}
-        <script>
-          const query = window.matchMedia('(prefers-color-scheme: dark)');
-          function applyTheme() {
-            let theme = window.localStorage?.getItem('theme') || '{{ $theme }}';
-            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
-            document.body.setAttribute('theme', isDark? 'dark' : 'light');
-            document.body.setAttribute('cfg-theme', theme);
-          }
-
-          applyTheme();
-          query.addEventListener('change', applyTheme);
-        </script>
-
-        <a href="#main-content" class="skip-link">{{ T "skipToContent" }}</a>
+        <script>applyTheme();</script>
 
         <div id="mask"></div>
 
         {{- /* Body wrapper */ -}}
         <div class="wrapper">
             {{- partial "header.html" . -}}
-            <main class="main" id="main-content" tabindex="-1">
+            <main class="main">
                 <div class="container">
                     {{- block "content" . }}{{ end -}}
                 </div>
@@ -49,14 +50,14 @@
         <div id="fixed-buttons">
             {{- /* top button */ -}}
             <a href="#" id="back-to-top" class="fixed-button" title="{{ T `backToTop` }}">
-                {{ dict "Class" "fas fa-arrow-up" | partial "plugin/icon.html" }}
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
             </a>
         </div>
 
         <div id="fixed-buttons-hidden">
             {{- /* comment button */ -}}
             <a href="#" id="view-comments" class="fixed-button" title="{{ T `viewComments` }}">
-                {{ dict "Class" "fas fa-comment" | partial "plugin/icon.html" }}
+                <i class="fas fa-comment" aria-hidden="true"></i>
             </a>
         </div>
 

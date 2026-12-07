@@ -1,8 +1,5 @@
 {{- $options := cond .IsNamedParams (.Get "src") (.Get 0) | dict "Src" -}}
-{{- /* Without alt, the image partial uses src. */ -}}
-{{- with cond .IsNamedParams (.Get "alt") (.Get 1) | .Page.RenderString -}}
-    {{- $options = dict "Alt" . | merge $options -}}
-{{- end -}}
+{{- $options = cond .IsNamedParams (.Get "alt") (.Get 1) | .Page.RenderString | dict "Alt" | merge $options -}}
 {{- $caption := cond .IsNamedParams (.Get "caption") (.Get 2) | .Page.RenderString -}}
 {{- $options = dict "Caption" $caption | merge $options -}}
 
@@ -19,10 +16,6 @@
 {{- end -}}
 
 {{- $options = dict "Resources" .Page.Resources | merge $options -}}
-{{- /* The image links to the gallery: load lightGallery on this page (layouts/_partials/assets.html). */ -}}
-{{- if $options.Linked -}}
-    {{- .Page.Store.SetInMap "contentAssets" "lightgallery" true -}}
-{{- end -}}
 
 {{- with $caption -}}
     <figure{{ with cond $.IsNamedParams ($.Get "class") "" }} class="{{ . }}"{{ end }}>

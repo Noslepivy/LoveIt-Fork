@@ -5,6 +5,7 @@ date: 2020-03-03T10:29:59+08:00
 lastmod: 2020-03-03T10:29:59+08:00
 draft: false
 author: "Dillon"
+authorLink: "https://dillonzq.com"
 description: "typeit shortcode 基于 TypeIt 库提供了打字动画."
 images: []
 resources:
@@ -22,28 +23,6 @@ hiddenFromHomePage: true
 <!--more-->
 
 只需将你需要打字动画的内容插入 `typeit` shortcode 中即可.
-
-`typeit` shortcode 有以下命名参数:
-
-* **tag** *[可选]*
-
-    包裹打字内容的 HTML 标签, 默认值是 `div`.
-
-* **class** *[可选]*
-
-    添加到打字元素上的额外 CSS 类名.
-
-* **code** *[可选]*
-
-    用于高亮内容的代码语言, 参见[代码内容](#code-content).
-
-* **code-link** *[可选]*
-
-    仅与 `code` 一起使用. 启用后, 高亮代码的某个词法单元 (例如注释或字符串) 中以 `[文本](链接)` 形式书写的内容会被渲染为可点击的链接.
-
-* **group** *[可选]*
-
-    分组名称, 同一分组的内容会依次开始打字动画, 参见[分组内容](#group-content).
 
 ## 1 简单内容 {#simple-content}
 
@@ -81,7 +60,7 @@ hiddenFromHomePage: true
 
 ## 2 代码内容 {#code-content}
 
-代码内容也是允许的, 并且通过使用参数 `code` 指定语言类型可以实现语法高亮.
+代码内容也是允许的, 并且通过使用参数 `code` 指定语言类型可以实习语法高亮.
 
 一个带有 `code` 参数的 `typeit` 示例:
 
@@ -105,7 +84,7 @@ public class HelloWorld {
 }
 {{< /typeit >}}
 
-## 3 分组内容 {#group-content}
+## 3 分组内容 {#code-content}
 
 默认情况下, 所有打字动画都是同时开始的.
 但是有时你可能需要按顺序开始一组 `typeit` 内容的打字动画.

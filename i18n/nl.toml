@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "Naar hoofdinhoud springen"
-
 [backToTop]
 other = "Terug naar boven"
 
@@ -46,18 +43,6 @@ other = "Selecteer Taal"
 
 [switchTheme]
 other = "Verander Thema"
-
-[themeAuto]
-other = "Automatisch"
-
-[themeLight]
-other = "Licht"
-
-[themeDark]
-other = "Donker"
-
-[menu]
-other = "Menu"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -77,34 +62,6 @@ other = "nl_nl"
 
 [giscusLang]
 other = "nl"
-
-# Waline has no locale for this language, so it uses English
-[walineLang]
-other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Reageer op {{ .Post }} vanaf een Mastodon- of ander Fediverse-account om een opmerking te plaatsen."
-
-[mastodonPost]
-other = "dit bericht"
-
-[mastodonLoading]
-other = "Reacties laden…"
-
-[mastodonEmpty]
-other = "Nog geen reacties."
-
-[mastodonError]
-other = "De reacties konden niet worden geladen."
-
-[mastodonSensitive]
-other = "Gevoelige inhoud"
-
-[mastodonAttachment]
-other = "Bijlage"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -123,20 +80,11 @@ other = "Annuleren"
 [noResultsFound]
 other = "Geen resultaten gevonden"
 
-[searchResults]
-other = "Zoekresultaten"
-
-[searchSlashShortcut]
-other = "Druk op / om te zoeken"
+[lunrLanguageCode]
+other = "nl"
 
 [copyToClipboard]
 other = "Kopieer naar klembord"
-
-[codeLineNumbers]
-other = "Regelnummers"
-
-[codeWrap]
-other = "Regelterugloop"
 
 [cookieconsentMessage]
 other = "Deze website gebruikt cookies om de ervaring beter te maken."
@@ -146,15 +94,6 @@ other = "Begrepen!"
 
 [cookieconsentLink]
 other = "Meer informatie"
-
-[zoomIn]
-other = "Inzoomen"
-
-[zoomOut]
-other = "Uitzoomen"
-
-[resetZoom]
-other = "Zoom herstellen"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -183,9 +122,6 @@ other = "{{ .Count }} minuten"
 [views]
 other = "Aantal keer bekeken"
 
-[comments]
-other = "reacties"
-
 [author]
 other = "Auteur"
 
@@ -195,23 +131,14 @@ other = "Aangepast op {{ .Date }}"
 [readMarkdown]
 other = "Lees markdown"
 
-[originallyPublishedAt]
-other = "Oorspronkelijk gepubliceerd op {{ .Link }}"
-
 [back]
 other = "Terug"
 
 [home]
 other = "Homepagina"
 
-[pages]
-other = "Pagina's"
-
 [readMore]
 other = "Lees Meer"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -272,14 +199,4 @@ other = "VERANDERD"
 
 [deleted]
 other = "VERWIJDERD"
-
-[deprecated]
-other = "VEROUDERD"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "Aangevinkt"
-
-[taskUnchecked]
-other = "Niet aangevinkt"

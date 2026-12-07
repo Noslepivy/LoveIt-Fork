@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "Ana içeriğe atla"
-
 [backToTop]
 other = "Başa Dön"
 
@@ -46,18 +43,6 @@ other = "Dil Seç"
 
 [switchTheme]
 other = "Switch Theme"
-
-[themeAuto]
-other = "Otomatik"
-
-[themeLight]
-other = "Açık"
-
-[themeDark]
-other = "Koyu"
-
-[menu]
-other = "Menü"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -80,30 +65,6 @@ other = "tr"
 
 [walineLang]
 other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Yorum yapmak için bir Mastodon ya da başka bir Fediverse hesabıyla {{ .Post }} yanıtlayın."
-
-[mastodonPost]
-other = "bu gönderiyi"
-
-[mastodonLoading]
-other = "Yorumlar yükleniyor…"
-
-[mastodonEmpty]
-other = "Henüz yorum yok."
-
-[mastodonError]
-other = "Yorumlar yüklenemedi."
-
-[mastodonSensitive]
-other = "Hassas içerik"
-
-[mastodonAttachment]
-other = "Ek"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +83,11 @@ other = "İptal"
 [noResultsFound]
 other = "Sonuç bulunamadı"
 
-[searchResults]
-other = "Arama sonuçları"
-
-[searchSlashShortcut]
-other = "Aramayı açmak için / tuşuna basın"
+[lunrLanguageCode]
+other = "tr"
 
 [copyToClipboard]
 other = "Panoya kopyala"
-
-[codeLineNumbers]
-other = "Satır numaraları"
-
-[codeWrap]
-other = "Satır kaydırma"
 
 [cookieconsentMessage]
 other = "Bu websitesi deneyiminizi iyileştirmek için çerezleri kullanmaktadır."
@@ -145,15 +97,6 @@ other = "Anladım!"
 
 [cookieconsentLink]
 other = "Daha fazla öğren"
-
-[zoomIn]
-other = "Yakınlaştır"
-
-[zoomOut]
-other = "Uzaklaştır"
-
-[resetZoom]
-other = "Yakınlaştırmayı sıfırla"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -182,9 +125,6 @@ other = "{{ .Count }} minutes"
 [views]
 other = "görüntülenme"
 
-[comments]
-other = "yorum"
-
 [author]
 other = "Yazar"
 
@@ -194,23 +134,14 @@ other = "{{ .Date }} tarihinde güncellendi"
 [readMarkdown]
 other = "Markdown Oku"
 
-[originallyPublishedAt]
-other = "İlk olarak {{ .Link }} adresinde yayımlandı"
-
 [back]
 other = "Geri"
 
 [home]
 other = "Anasayfa"
 
-[pages]
-other = "Sayfalar"
-
 [readMore]
 other = "Daha fazla oku"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -271,14 +202,4 @@ other = "DEĞİŞTİRİLDİ"
 
 [deleted]
 other = "SİLİNDİ"
-
-[deprecated]
-other = "KULLANIM DIŞI"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "İşaretli"
-
-[taskUnchecked]
-other = "İşaretsiz"

@@ -16,122 +16,138 @@
     <meta name="baidu-site-verification" content="{{ . }}" />
 {{- end -}}
 
-{{- /* Structured data is built as a dict and serialized with jsonify, so values are always valid JSON. */ -}}
-{{- $language := partialCached "function/language.html" .Site .Site.Language.Lang -}}
-{{- $schema := dict -}}
-
 {{- /* Home SEO */ -}}
 {{- if .IsHome -}}
-    {{- $schema = dict
-        "@context" "https://schema.org"
-        "@type" "WebSite"
-        "url" .Permalink
-        "name" .Site.Title
-    -}}
-    {{- with $language.locale -}}
-        {{- $schema = merge $schema (dict "inLanguage" .) -}}
-    {{- end -}}
-    {{- with partialCached "function/author-person.html" (dict "Site" .Site "Key" "") .Site.Language.Lang "" -}}
-        {{- $person := . -}}
-        {{- with dict "Path" $.Site.Params.Author.avatar | partial "function/schema-image.html" -}}
-            {{- $person = merge $person (dict "image" .) -}}
+    <script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "WebSite",
+        "url": "{{ .Permalink }}",
+        {{- with (partialCached "function/language.html" .Site .Site.Language.Lang).locale -}}
+            "inLanguage": "{{ . }}",
         {{- end -}}
-        {{- $schema = merge $schema (dict "author" $person) -}}
-    {{- end -}}
-    {{- with .Site.Params.description -}}
-        {{- $schema = merge $schema (dict "description" .) -}}
-    {{- end -}}
-    {{- /* A WebSite has one image: the first that resolves, in the shared image order. */ -}}
-    {{- range partial "function/page-images.html" . -}}
-        {{- if not $schema.image -}}
-            {{- with dict "Path" . "Resources" $.Resources | partial "function/schema-image.html" -}}
-                {{- $schema = merge $schema (dict "image" .) -}}
+        {{- with .Site.Params.Author.name -}}
+            "author": {
+                "@type": "Person",
+                "name": {{ . | safeHTML }}
+            },
+        {{- end -}}
+        {{- with .Site.Params.description -}}
+            "description": {{ . | safeHTML }},
+        {{- end -}}
+        {{- $image := .Site.Params.seo.image -}}
+        {{- with dict "Path" $image "Resources" .Resources | partial "function/resource.html" -}}
+            "image": {
+                "@type": "ImageObject",
+                "url": "{{ .Permalink }}",
+                "width": {{ .Width }},
+                "height": {{ .Height }}
+            },
+        {{- else -}}
+            {{- with $image -}}
+                "image": "{{ . | absURL }}",
             {{- end -}}
         {{- end -}}
-    {{- end -}}
-    {{- with dict "Path" .Site.Params.seo.thumbnailUrl "Resources" .Resources | partial "function/schema-image.html" -}}
-        {{- /* thumbnailUrl is a URL, not an ImageObject. */ -}}
-        {{- $thumbnail := . -}}
-        {{- if reflect.IsMap . -}}
-            {{- $thumbnail = .url -}}
+        {{- with .Site.Params.seo.thumbnailUrl -}}
+            {{- with dict "Path" . "Resources" $.Resources | partial "function/resource.html" -}}
+                "thumbnailUrl": "{{ .Permalink }}",
+            {{- else -}}
+                "thumbnailUrl": "{{ . | absURL }}",
+            {{- end -}}
         {{- end -}}
-        {{- $schema = merge $schema (dict "thumbnailUrl" $thumbnail) -}}
-    {{- end -}}
-    {{- with .Site.Copyright -}}
-        {{- $schema = merge $schema (dict "license" .) -}}
-    {{- end -}}
+        {{- with .Site.Copyright -}}
+            "license": "{{ . | safeHTML }}",
+        {{- end -}}
+        "name": {{ .Site.Title | safeHTML }}
+    }
+    </script>
 
 {{- /* Page SEO */ -}}
 {{- else if .IsPage -}}
-    {{- $canonical := partial "function/canonical.html" . -}}
-    {{- $schema = dict
-        "@context" "https://schema.org"
-        "@type" "BlogPosting"
-        "headline" .Title
-        "inLanguage" $language.locale
-        "mainEntityOfPage" (dict "@type" "WebPage" "@id" $canonical)
-        "genre" .Type
-        "wordCount" .WordCount
-        "url" $canonical
-    -}}
-    {{- $imageObjects := slice -}}
-    {{- range partial "function/page-images.html" . -}}
-        {{- with dict "Path" . "Resources" $.Resources | partial "function/schema-image.html" -}}
-            {{- $imageObjects = $imageObjects | append . -}}
+    <script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": {{ .Title | safeHTML }},
+        "inLanguage": "{{ (partialCached "function/language.html" .Site .Site.Language.Lang).locale }}",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "{{ .Permalink }}"
+        },
+        {{- $images := $params.seo.images | default slice -}}
+        {{- if not $images -}}
+            {{- with .Resources.GetMatch "featured-image-preview" -}}
+                {{- $images = slice "featured-image-preview" -}}
+            {{- end -}}
+            {{- with .Resources.GetMatch "featured-image" -}}
+                {{- $images = slice "featured-image" -}}
+            {{- end -}}
         {{- end -}}
-    {{- end -}}
-    {{- with $imageObjects -}}
-        {{- $schema = merge $schema (dict "image" .) -}}
-    {{- end -}}
-    {{- with .Params.tags -}}
-        {{- $schema = merge $schema (dict "keywords" (delimit . ", ")) -}}
-    {{- end -}}
-    {{- $published := cond .PublishDate.IsZero .Date .PublishDate -}}
-    {{- if not $published.IsZero -}}
-        {{- $schema = merge $schema (dict "datePublished" ($published.Format "2006-01-02T15:04:05-07:00")) -}}
-    {{- end -}}
-    {{- if not .Lastmod.IsZero -}}
-        {{- $schema = merge $schema (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) -}}
-    {{- end -}}
-    {{- with .Site.Copyright -}}
-        {{- $schema = merge $schema (dict "license" .) -}}
-    {{- end -}}
-    {{- $authors := dict "Page" . "Params" $params | partial "function/authors.html" -}}
-    {{- /* seo.publisher, or else the site author, unless the front matter names the authors: then the first of them.
-        An empty name, such as the default of the theme, is unset. */ -}}
-    {{- $publisher := $params.seo.publisher | default dict -}}
-    {{- $name := .Site.Params.Author.name | default (T "author") -}}
-    {{- if or .Params.authors .Params.author -}}
-        {{- $name = (index $authors 0).name -}}
-    {{- end -}}
-    {{- $organization := dict "@type" "Organization" "name" ($publisher.name | default $name) -}}
-    {{- with dict "Path" $publisher.logoUrl "Resources" .Resources | partial "function/schema-image.html" -}}
-        {{- $organization = merge $organization (dict "logo" .) -}}
-    {{- end -}}
-    {{- $schema = merge $schema (dict "publisher" $organization) -}}
-    {{- /* The authors of the byline, which may come from params.page: one Person, or a list of them. */ -}}
-    {{- $people := slice -}}
-    {{- range $authors -}}
-        {{- $person := .person -}}
-        {{- with .avatar -}}
-            {{- $image := "" -}}
-            {{- with .Permalink -}}
-                {{- $image = . -}}
+        {{- with .Site.Params.seo.image -}}
+            {{- $images = $images | default (slice .) -}}
+        {{- end -}}
+        {{- with $images -}}
+            "image": [
+                {{- range $index, $value := . -}}
+                    {{- if gt $index 0 }},{{ end -}}
+                    {{- with dict "Path" $value "Resources" $.Resources | partial "function/resource.html" -}}
+                        {
+                            "@type": "ImageObject",
+                            "url": "{{ .Permalink }}",
+                            "width": {{ .Width }},
+                            "height": {{ .Height }}
+                        }
+                    {{- else -}}
+                        {{- with $value -}}
+                            "{{ . | absURL }}"
+                        {{- end -}}
+                    {{- end -}}
+                {{- end -}}
+            ],
+        {{- end -}}
+        "genre": "{{ .Type }}",
+        {{- with .Params.tags -}}
+            "keywords": "{{ delimit . ", " }}",
+        {{- end -}}
+        "wordcount": {{ .WordCount }},
+        "url": "{{ .Permalink }}",
+        {{- if not .PublishDate.IsZero -}}
+            "datePublished": {{ .PublishDate.Format "2006-01-02T15:04:05-07:00" | safeHTML }},
+        {{- else if not .Date.IsZero -}}
+            "datePublished": {{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }},
+        {{- end -}}
+        {{- with .Lastmod -}}
+            "dateModified": {{ .Format "2006-01-02T15:04:05-07:00" | safeHTML }},
+        {{- end -}}
+        {{- with .Site.Copyright -}}
+            "license": {{ . | safeHTML }},
+        {{- end -}}
+        {{- $publisher := .Params.author | default .Site.Params.Author.name | default (T "author") | dict "name" -}}
+        {{- $publisher = $params.seo.publisher | default dict | merge $publisher -}}
+        "publisher": {
+            "@type": "Organization",
+            "name": {{ $publisher.name | safeHTML }}
+            {{- $logo := $publisher.logoUrl -}}
+            {{- with dict "Path" $logo "Resources" .Resources | partial "function/resource.html" -}}
+                ,"logo": {
+                    "@type": "ImageObject",
+                    "url": "{{ .Permalink }}",
+                    "width": {{ .Width }},
+                    "height": {{ .Height }}
+                }
             {{- else -}}
-                {{- $image = partial "function/schema-image.html" . -}}
+                {{- with $logo -}}
+                    ,"logo": "{{ . | absURL }}"
+                {{- end -}}
             {{- end -}}
-            {{- with $image -}}
-                {{- $person = merge $person (dict "image" .) -}}
-            {{- end -}}
+        },
+        {{- with .Params.author | default .Site.Params.Author.name | default (T "author") -}}
+            "author": {
+                "@type": "Person",
+                "name": {{ . | safeHTML }}
+            },
         {{- end -}}
-        {{- $people = $people | append $person -}}
-    {{- end -}}
-    {{- $schema = merge $schema (dict "author" (cond (eq (len $people) 1) (index $people 0) $people)) -}}
-    {{- with .Description -}}
-        {{- $schema = merge $schema (dict "description" .) -}}
-    {{- end -}}
-{{- end -}}
-
-{{- with $schema -}}
-    <script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+        "description": {{ .Description | safeHTML }}
+    }
+    </script>
 {{- end -}}

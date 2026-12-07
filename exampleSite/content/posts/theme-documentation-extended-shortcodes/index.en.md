@@ -5,6 +5,7 @@ date: 2020-03-03T16:29:41+08:00
 lastmod: 2020-06-12T10:10:13+03:00
 draft: false
 author: "Dillon"
+authorLink: "https://dillonzq.com"
 description: "LoveIt theme provides multiple shortcodes on top of built-in ones in Hugo."
 images: []
 resources:
@@ -31,7 +32,7 @@ math:
 {{< version 0.2.0 changed >}}
 
 {{< admonition >}}
-[**Dart Sass**](https://gohugo.io/functions/css/sass/#dart-sass) is necessary for `style` shortcode, because the style content is compiled with it. The extended edition of Hugo alone is not enough, see [Theme Documentation - Basics](../theme-documentation-basics).
+Hugo **extended** version is necessary for `style` shortcode.
 {{< /admonition >}}
 
 `style` is a shortcode to insert custom style in your post.
@@ -76,8 +77,7 @@ The `link` shortcode has the following named parameters:
 
 * **content** *[optional]* (**second** positional parameter)
 
-    Content of the link. When using positional parameters, default value is the value of **href** parameter.
-    When using named parameters, there is **no default value**: if `content` is omitted, the link is rendered as an empty `a` tag, so always set `content=` explicitly.
+    Content of the link, default value is the value of **href** parameter.
 
     *Markdown or HTML format is supported.*
 
@@ -98,11 +98,11 @@ Example `link` input:
 ```markdown
 {{</* link "https://assemble.io" */>}}
 Or
-{{</* link href="https://assemble.io" content="https://assemble.io" */>}}
+{{</* link href="https://assemble.io" */>}}
 
 {{</* link "mailto:contact@revolunet.com" */>}}
 Or
-{{</* link href="mailto:contact@revolunet.com" content="mailto:contact@revolunet.com" */>}}
+{{</* link href="mailto:contact@revolunet.com" */>}}
 
 {{</* link "https://assemble.io" Assemble */>}}
 Or
@@ -129,9 +129,9 @@ The rendered output looks like this (hover over the link, there should be a tool
 
 ## 3 image {#image}
 
-{{< version 0.4.2 changed >}}
+{{< version 0.2.0 changed >}}
 
-`image` shortcode is an alternative to [`figure` shortcode](../theme-documentation-built-in-shortcodes#figure). `image` shortcode uses Hugo's [image processing](../theme-documentation-content#contents-organization) and native lazy loading, and can take full advantage of [lightGallery](https://github.com/sachinchoolur/lightgallery).
+`image` shortcode is an alternative to [`figure` shortcode](../theme-documentation-built-in-shortcodes#figure). `image` shortcode can take full advantage of the dependent libraries of [lazysizes](https://github.com/aFarkas/lazysizes) and [lightGallery](https://github.com/sachinchoolur/lightgallery).
 
 {{< admonition tip >}}
 {{< version 0.2.10 >}} The complete usage of [local resource references](../theme-documentation-content#contents-organization) is supported.
@@ -161,11 +161,11 @@ The `image` shortcode has the following named parameters:
 
 * **class** *[optional]*
 
-    `class` attribute of the HTML `figure` tag. Named parameter only, and it takes effect only when **caption** is set, because the `figure` tag is only rendered with a caption.
+    `class` attribute of the HTML `figure` tag.
 
 * **src_s** *[optional]*
 
-    URL of the image thumbnail, used for lightgallery, default value is the smallest WebP copy of a processed image, otherwise the value of **src** parameter.
+    URL of the image thumbnail, used for lightgallery, default value is the value of **src** parameter.
 
 * **src_l** *[optional]*
 
@@ -173,16 +173,15 @@ The `image` shortcode has the following named parameters:
 
 * **height** *[optional]*
 
-    `height` attribute of the image. {{< version 0.4.2 changed >}} When only one of **width** and **height** is a number of pixels, the other one follows the aspect ratio of the image when Hugo can read its size.
+    `height` attribute of the image.
 
 * **width** *[optional]*
 
-    `width` attribute of the image. By default, the size of an image in the page bundle or in **assets** (not SVG).
+    `width` attribute of the image.
 
 * **linked** *[optional]*
 
-    Whether the image needs to be hyperlinked. With named parameters, default value is `true`.
-    With positional parameters, the image is hyperlinked only when a **caption** is given (use named parameters to control it explicitly).
+    Whether the image needs to be hyperlinked, default value is `true`.
 
 * **rel** *[optional]*
 
@@ -200,7 +199,7 @@ The rendered output looks like this:
 
 ## 4 admonition
 
-{{< version 0.4.0 changed >}}
+{{< version 1.0.0 changed >}}
 
 The `admonition` shortcode supports **13** types of admonition banners to help you put notice in your page.
 
@@ -221,7 +220,7 @@ A **info** banner
 {{< /admonition >}}
 
 {{< admonition todo >}}
-{{< version 0.4.0 >}}
+{{< version 1.0.0 >}}
 
 A **todo** banner
 {{< /admonition >}}
@@ -310,7 +309,7 @@ A **tip** banner
 
 ## 5 mermaid
 
-The `mermaid` shortcode supports diagrams in Hugo with the [Mermaid](https://mermaid.js.org/) syntax, rendered by [Pele](https://pele.run) or the Mermaid library.
+The `mermaid` shortcode supports diagrams in Hugo with [Mermaid](https://mermaidjs.github.io/) library.
 
 The full documentation is provided in [Theme Documentation - mermaid Shortcode](../theme-documentation-mermaid-shortcode).
 
@@ -399,7 +398,7 @@ Inline Formula: {{< raw >}}\(\mathbf{E}=\sum_{i} \mathbf{E}_{i}=\mathbf{E}_{1}+\
 
 Block Formula:
 
-{{< raw >}}
+{{< raw>}}
 \[ a=b+c \\ d+e=f \]
 {{< /raw >}}
 
@@ -429,15 +428,15 @@ The `person` shortcode has the following named parameters:
 
 * **nick** *[optional]*
 
-    Nickname of the person (named parameter only).
+    Nickame of the person.
 
 Example `person` input:
 
 ```markdown
-{{</* person url="https://evgenykuznetsov.org" name="Evgeny Kuznetsov" nick="nekr0z" text="author of this shortcode" picture="https://evgenykuznetsov.org/img/avatar.jpeg" */>}}
+{{</* person url="https://evgenykuznetsov.org" name="Evgeny Kuznetsov" nick="nekr0z" text="author of this shortcode" picture="https://evgenykuznetsov.org/img/avatar.jpg" */>}}
 ```
 
-This renders as {{< person url="https://evgenykuznetsov.org" name="Evgeny Kuznetsov" nick="nekr0z" text="author of this shortcode" picture="https://evgenykuznetsov.org/img/avatar.jpeg" >}}.
+This renders as {{< person url="https://evgenykuznetsov.org" name="Evgeny Kuznetsov" nick="nekr0z" text="author of this shortcode" picture="https://evgenykuznetsov.org/img/avatar.jpg" >}}.
 
 Without an explicitly given picture, a generic icon is used. This input:
 

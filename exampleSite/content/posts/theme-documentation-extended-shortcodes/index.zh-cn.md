@@ -5,6 +5,7 @@ date: 2020-03-03T16:29:59+08:00
 lastmod: 2020-06-12T10:10:13+03:00
 draft: false
 author: "Dillon"
+authorLink: "https://dillonzq.com"
 description: "LoveIt 主题在 Hugo 内置的 shortcode 的基础上提供多个扩展的 shortcode."
 images: []
 resources:
@@ -31,7 +32,7 @@ math:
 {{< version 0.2.0 changed >}}
 
 {{< admonition >}}
-`style` shortcode 需要 [**Dart Sass**](https://gohugo.io/functions/css/sass/#dart-sass), 样式内容会用它来编译. 仅有 Hugo extended 版本是不够的, 参见 [主题文档 - 基本概念](../theme-documentation-basics).
+Hugo **extended** 版本对于 `style` shortcode 是必需的.
 {{< /admonition >}}
 
 `style` shortcode 用来在你的文章中插入自定义样式.
@@ -76,8 +77,7 @@ This is a **right-aligned** paragraph.
 
 * **content** *[可选]* (**第二个**位置参数)
 
-    链接的内容. 使用位置参数时, 默认值是 **href** 参数的值.
-    使用命名参数时**没有默认值**: 如果省略 `content`, 渲染出的是一个空的 `a` 标签, 所以请务必显式设置 `content=`.
+    链接的内容, 默认值是 **href** 参数的值.
 
     *支持 Markdown 或者 HTML 格式.*
 
@@ -98,11 +98,11 @@ This is a **right-aligned** paragraph.
 ```markdown
 {{</* link "https://assemble.io" */>}}
 或者
-{{</* link href="https://assemble.io" content="https://assemble.io" */>}}
+{{</* link href="https://assemble.io" */>}}
 
 {{</* link "mailto:contact@revolunet.com" */>}}
 或者
-{{</* link href="mailto:contact@revolunet.com" content="mailto:contact@revolunet.com" */>}}
+{{</* link href="mailto:contact@revolunet.com" */>}}
 
 {{</* link "https://assemble.io" Assemble */>}}
 或者
@@ -129,9 +129,9 @@ This is a **right-aligned** paragraph.
 
 ## 3 image {#image}
 
-{{< version 0.4.2 changed >}}
+{{< version 0.2.0 changed >}}
 
-`image` shortcode 是 [`figure` shortcode](../theme-documentation-built-in-shortcodes#figure) 的替代. `image` shortcode 使用 Hugo 的[图片处理](../theme-documentation-content#contents-organization)和浏览器原生懒加载, 并且可以充分利用 [lightGallery](https://github.com/sachinchoolur/lightgallery).
+`image` shortcode 是 [`figure` shortcode](../theme-documentation-built-in-shortcodes#figure) 的替代. `image` shortcode 可以充分利用 [lazysizes](https://github.com/aFarkas/lazysizes) 和 [lightGallery](https://github.com/sachinchoolur/lightgallery) 两个依赖库.
 
 {{< admonition tip >}}
 {{< version 0.2.10 >}} 支持[本地资源引用](../theme-documentation-content#contents-organization)的完整用法.
@@ -161,11 +161,11 @@ This is a **right-aligned** paragraph.
 
 * **class** *[可选]*
 
-    HTML `figure` 标签的 `class` 属性. 仅支持命名参数, 并且只有设置了 **caption** 时才有效, 因为只有带标题时才会渲染 `figure` 标签.
+    HTML `figure` 标签的 `class` 属性.
 
 * **src_s** *[可选]*
 
-    图片缩略图的 URL, 用在画廊模式中, 默认值是处理后图片最小的 WebP 副本, 否则是 **src** 参数的值.
+    图片缩略图的 URL, 用在画廊模式中, 默认值是 **src** 参数的值.
 
 * **src_l** *[可选]*
 
@@ -173,16 +173,15 @@ This is a **right-aligned** paragraph.
 
 * **height** *[可选]*
 
-    图片的 `height` 属性. {{< version 0.4.2 changed >}} 只设置了 **width** 和 **height** 中的一个像素值时, 另一个会按照图片的宽高比计算 (Hugo 能读取图片尺寸时).
+    图片的 `height` 属性.
 
 * **width** *[可选]*
 
-    图片的 `width` 属性. 默认是页面包或 **assets** 目录中图片 (SVG 除外) 的尺寸.
+    图片的 `width` 属性.
 
 * **linked** *[可选]*
 
-    图片是否需要被链接. 使用命名参数时, 默认值是 `true`.
-    使用位置参数时, 仅当提供了 **caption** 时图片才会被链接 (需要明确控制时请使用命名参数).
+    图片是否需要被链接, 默认值是 `true`.
 
 * **rel** *[可选]*
 
@@ -200,7 +199,7 @@ This is a **right-aligned** paragraph.
 
 ## 4 admonition
 
-{{< version 0.4.0 changed >}}
+{{< version 1.0.0 changed >}}
 
 `admonition` shortcode 支持 **13** 种 帮助你在页面中插入提示的横幅.
 
@@ -221,7 +220,7 @@ This is a **right-aligned** paragraph.
 {{< /admonition >}}
 
 {{< admonition todo >}}
-{{< version 0.4.0 >}}
+{{< version 1.0.0 >}}
 
 一个 **待办** 横幅
 {{< /admonition >}}
@@ -310,7 +309,7 @@ This is a **right-aligned** paragraph.
 
 ## 5 mermaid
 
-`mermaid` shortcode 使用 [Mermaid](https://mermaid.js.org/) 语法提供绘制图表和流程图的功能, 由 [Pele](https://pele.run) 或 Mermaid 库渲染.
+`mermaid` shortcode 使用 [Mermaid](https://mermaidjs.github.io/) 库提供绘制图表和流程图的功能.
 
 完整文档请查看页面 [主题文档 - mermaid Shortcode](../theme-documentation-mermaid-shortcode).
 
@@ -399,7 +398,7 @@ console.log('Hello LoveIt!');
 
 公式块:
 
-{{< raw >}}
+{{< raw>}}
 \[ a=b+c \\ d+e=f \]
 {{< /raw >}}
 
@@ -421,23 +420,23 @@ console.log('Hello LoveIt!');
 
 * **text** *[可选]* (**第三个**位置参数)
 
-    作为链接悬停提示显示的文本.
+    Text to display as hover tooltip of the link.
 
 * **picture** *[可选]* (**第四个**位置参数)
 
-    用作此人头像的图片.
+    A picture to use as person's avatar.
 
 * **nick** *[可选]*
 
-    此人的昵称 (仅支持命名参数).
+    Nickame of the person.
 
 一个 `person` 示例:
 
 ```markdown
-{{</* person url="https://evgenykuznetsov.org" name="Evgeny Kuznetsov" nick="nekr0z" text="author of this shortcode" picture="https://evgenykuznetsov.org/img/avatar.jpeg" */>}}
+{{</* person url="https://evgenykuznetsov.org" name="Evgeny Kuznetsov" nick="nekr0z" text="author of this shortcode" picture="https://evgenykuznetsov.org/img/avatar.jpg" */>}}
 ```
 
-呈现的输出效果为 {{< person url="https://evgenykuznetsov.org" name="Evgeny Kuznetsov" nick="nekr0z" text="author of this shortcode" picture="https://evgenykuznetsov.org/img/avatar.jpeg" >}}.
+呈现的输出效果为 {{< person url="https://evgenykuznetsov.org" name="Evgeny Kuznetsov" nick="nekr0z" text="author of this shortcode" picture="https://evgenykuznetsov.org/img/avatar.jpg" >}}.
 
 一个使用通用图标的 `person` 示例:
 

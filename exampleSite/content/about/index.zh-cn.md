@@ -13,7 +13,7 @@ math:
 
 {{< style "img { height: 1.25rem; }" >}}
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/dillonzq/LoveIt?style=flat-square)](https://github.com/dillonzq/LoveIt/releases)
-[![Hugo](https://img.shields.io/badge/Hugo-%5E0.146.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
+[![Hugo](https://img.shields.io/badge/Hugo-%5E0.128.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/github/license/dillonzq/LoveIt?style=flat-square)](https://github.com/dillonzq/LoveIt/blob/master/LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/dillonzq/LoveIt?style=social)](https://github.com/dillonzq/LoveIt)
 [![GitHub forks](https://img.shields.io/github/forks/dillonzq/LoveIt?style=social)](https://github.com/dillonzq/LoveIt/fork)
@@ -35,9 +35,9 @@ math:
 * :(far fa-chart-bar): 支持 **[Fathom Analytics](https://usefathom.com/)**
 * :(fas fa-chart-column): 支持 **[Plausible Analytics](https://plausible.io/)**
 * :(fab fa-yandex-international): 支持 **[Yandex Metrica](https://metrica.yandex.com/)**
-* :(fas fa-sitemap): 支持搜索引擎的**网站验证** (Google, Bing, Yandex 和 Baidu)
-* :(fas fa-tachometer-alt): 第三方库默认**从你的网站提供**, 可选使用 **CDN**
-* :(fas fa-cloud-download-alt): 基于 Hugo 图片处理的**响应式图片**, 带有 WebP 副本, `width`/`height` 和浏览器原生懒加载
+* :(fas fa-sitemap): 支持搜索引擎的**网站验证** (Google, Bind, Yandex 和 Baidu)
+* :(fas fa-tachometer-alt): 支持所有第三方库的 **CDN**
+* :(fas fa-cloud-download-alt): 基于 [lazysizes](https://github.com/aFarkas/lazysizes) 自动转换图片为**懒加载**
 
 ### 外观和布局
 
@@ -47,33 +47,26 @@ math:
 * :(fas fa-ellipsis-h): 支持**分页**
 * :(far fa-list-alt): 易用和自动展开的**文章目录**
 * :(fas fa-language): 支持**多语言**和国际化
-* :(fas fa-text-width): 支持**从右到左**书写的语言
 * :(fab fa-css3-alt): 美观的 **CSS 动画**
-* :(fas fa-universal-access): **无障碍**：跳转链接、减少动画和语义化控件
 
-### 社交和评论系统
+#### 社交和评论系统
 
 * :(far fa-user): 支持 **[Gravatar](https://gravatar.com)** 头像
 * :(fas fa-user-circle): 支持本地**头像**
 * :(far fa-id-card): 支持多达 **84** 种社交链接
-* :(fas fa-share-square): 支持多达 **30** 种网站分享
+* :(fas fa-share-square): 支持多达 **27** 种网站分享
 * :(far fa-comment): 支持 **[Disqus](https://disqus.com)** 评论系统
 * :(far fa-comment-dots): 支持 **[Gitalk](https://github.com/gitalk/gitalk)** 评论系统
 * :(far fa-comment-alt): 支持 **[Valine](https://valine.js.org/)** 评论系统
 * :(far fa-comments): 支持 **[Facebook comments](https://developers.facebook.com/docs/plugins/comments/)** 评论系统
 * :(fas fa-comment): 支持 **[Telegram comments](https://comments.app/)** 评论系统
 * :(fas fa-comment-dots): 支持 **[Commento](https://commento.io/)** 评论系统
-* :(fas fa-comment-alt): 支持 **[utterances](https://utteranc.es/)** 评论系统
+* :(far fa-comment-alt): 支持 **[utterances](https://utteranc.es/)** 评论系统
 * :(fas fa-comments): 支持 **[giscus](https://giscus.app/)** 评论系统
-* :(far fa-comment-dots): 支持 **[Waline](https://waline.js.org/)** 评论系统
-* :(far fa-comments): 支持 **[Twikoo](https://twikoo.js.org/)** 评论系统
-* :(fab fa-mastodon): 支持 **Mastodon** 评论: 显示 [Mastodon](https://joinmastodon.org/) 或其他联邦宇宙服务器上一条帖子的回复
-* :(fas fa-comment-dots): 支持 **[Comentario](https://comentario.app/)** 评论系统
-* :(fas fa-comment-dots): 支持 **[Remark42](https://remark42.com/)** 评论系统
 
 ### 扩展功能
 
-* :(fas fa-search): 支持基于 [Fuse.js](https://fusejs.io/), [algolia](https://www.algolia.com/) 或 [Pagefind](https://pagefind.app/) 的**搜索**
+* :(fas fa-search): 支持基于 [Lunr.js](https://lunrjs.com/) 或 [algolia](https://www.algolia.com/) 的**搜索**
 * :(far fa-grin-tongue-wink): 支持 **Twemoji**
 * :(fas fa-code): 支持**代码高亮**
 * :(far fa-copy): 一键**复制代码**到剪贴板
@@ -82,7 +75,7 @@ math:
 * :(fas fa-superscript): 支持**上标注释**的扩展 Markdown 语法
 * :(fas fa-percentage): 支持**分数**的扩展 Markdown 语法
 * :(fas fa-square-root-alt): 支持基于 [$\KaTeX$](https://katex.org/) 的**数学公式**
-* :(fas fa-project-diagram): 支持基于 [Pele](https://github.com/obsidianmd/pele) 或 [mermaid](https://github.com/mermaid-js/mermaid) 的**图表** shortcode
+* :(fas fa-project-diagram): 支持基于 [mermaid](https://github.com/mermaid-js/mermaid) 的**图表** shortcode
 * :(fas fa-chart-pie): 支持基于 [ECharts](https://echarts.apache.org/) 的**交互式数据可视化** shortcode
 * :(fas fa-map-marked-alt): 支持基于 [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js) 的 **Mapbox** shortcode
 * :(fas fa-music): 支持基于 [APlayer](https://github.com/MoePlayer/APlayer) 和 [MetingJS](https://github.com/metowolf/MetingJS) 的**音乐播放器** shortcode
@@ -108,24 +101,24 @@ LoveIt 主题中用到了以下项目，感谢它们的作者：
 * [modern-normalize](https://github.com/sindresorhus/modern-normalize)
 * [Font Awesome](https://fontawesome.com/)
 * [Simple Icons](https://github.com/simple-icons/simple-icons)
+* [Animate.css](https://daneden.github.io/animate.css/)
+* [autocomplete](https://github.com/algolia/autocomplete)
+* [Lunr.js](https://lunrjs.com/)
 * [algoliasearch](https://github.com/algolia/algoliasearch-client-javascript)
-* [Fuse.js](https://fusejs.io/)
-* [Pagefind](https://pagefind.app/)
-* [Twemoji](https://github.com/jdecked/twemoji)
+* [lazysizes](https://github.com/aFarkas/lazysizes)
+* [object-fit-images](https://github.com/fregante/object-fit-images)
+* [Twemoji](https://github.com/twitter/twemoji)
 * [emoji-data](https://github.com/iamcal/emoji-data)
 * [lightGallery](https://github.com/sachinchoolur/lightgallery)
+* [clipboard.js](https://github.com/zenorocha/clipboard.js)
 * [Sharer.js](https://github.com/ellisonleao/sharer.js)
 * [TypeIt](https://typeitjs.com/)
 * [$\KaTeX$](https://katex.org/)
 * [mermaid](https://github.com/mermaid-js/mermaid)
-* [Pele](https://github.com/obsidianmd/pele)
 * [ECharts](https://echarts.apache.org/)
 * [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js)
 * [APlayer](https://github.com/MoePlayer/APlayer)
 * [MetingJS](https://github.com/metowolf/MetingJS)
 * [Gitalk](https://github.com/gitalk/gitalk)
 * [Valine](https://valine.js.org/)
-* [Waline](https://waline.js.org/)
-* [Twikoo](https://twikoo.js.org/)
-* [DOMPurify](https://github.com/cure53/DOMPurify)
 * [cookieconsent](https://github.com/osano/cookieconsent)

@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "跳至主要內容"
-
 [backToTop]
 other = "回到頂部"
 
@@ -46,18 +43,6 @@ other = "選擇語言"
 
 [switchTheme]
 other = "切換主題"
-
-[themeAuto]
-other = "跟隨系統"
-
-[themeLight]
-other = "淺色"
-
-[themeDark]
-other = "深色"
-
-[menu]
-other = "選單"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -75,35 +60,8 @@ other = "你的評論 ..."
 [facebookLanguageCode]
 other = "zh_TW"
 
-[giscusLang]
-other = "zh-TW"
-
 [walineLang]
 other = "zh-TW"
-
-[twikooLang]
-other = "zh-TW"
-
-[mastodonPrompt]
-other = "使用 Mastodon 或其他聯邦宇宙帳號回覆{{ .Post }}即可發表留言。"
-
-[mastodonPost]
-other = "這則嘟文"
-
-[mastodonLoading]
-other = "正在載入留言…"
-
-[mastodonEmpty]
-other = "還沒有留言。"
-
-[mastodonError]
-other = "留言載入失敗。"
-
-[mastodonSensitive]
-other = "敏感內容"
-
-[mastodonAttachment]
-other = "附件"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +80,17 @@ other = "取消"
 [noResultsFound]
 other = "沒有找到結果"
 
-[searchResults]
-other = "搜尋結果"
+[lunrLanguageCode]
+other = "zh"
 
-[searchSlashShortcut]
-other = "按 / 鍵開啟搜尋"
+[lunrLanguageLib]
+other = "lib/lunr/lunr.zh.js"
+
+[lunrSegmentitLib]
+other = "lib/lunr/lunr.segmentit.js"
 
 [copyToClipboard]
 other = "複製到剪貼板"
-
-[codeLineNumbers]
-other = "行號"
-
-[codeWrap]
-other = "自動換行"
 
 [cookieconsentMessage]
 other = "本網站使用 Cookies 來改善您的瀏覽體驗."
@@ -145,15 +100,6 @@ other = "同意"
 
 [cookieconsentLink]
 other = "了解更多"
-
-[zoomIn]
-other = "放大"
-
-[zoomOut]
-other = "縮小"
-
-[resetZoom]
-other = "重設縮放"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -180,9 +126,6 @@ other = "預計閱讀 {{ .Count }} 分鐘"
 [views]
 other = "次閱讀"
 
-[comments]
-other = "則留言"
-
 [author]
 other = "作者"
 
@@ -192,23 +135,14 @@ other = "更新於 {{ .Date }}"
 [readMarkdown]
 other = "閱讀原始文檔"
 
-[originallyPublishedAt]
-other = "原文發佈於 {{ .Link }}"
-
 [back]
 other = "返回"
 
 [home]
 other = "主頁"
 
-[pages]
-other = "頁面"
-
 [readMore]
 other = "閱讀全文"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}：{{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -273,10 +207,3 @@ other = "刪除"
 [deprecated]
 other = "棄用"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "已勾選"
-
-[taskUnchecked]
-other = "未勾選"

@@ -3,7 +3,7 @@
 
   .post-info {
     border-bottom: 1px solid $global-border-color;
-    padding: 1rem 0 0.3rem;
+    padding: 1rem 0 1rem;
 
     [theme=dark] & {
       border-bottom: 1px solid $global-border-color-dark;
@@ -43,15 +43,7 @@
       }
 
       .post-info-share {
-        // Each share icon is a target of at least 24×24 CSS px (WCAG 2.2 SC 2.5.8).
-        a, .link-like {
-          display: inline-block;
-          min-inline-size: 24px;
-          min-block-size: 24px;
-          text-align: center;
-        }
-
-        a *, .link-like * {
+        a * {
           vertical-align: text-bottom;
         }
       }

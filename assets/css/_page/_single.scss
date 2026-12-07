@@ -1,13 +1,6 @@
 @use "sass:color";
 
 @import "../_partial/_single/toc";
-@import "../_partial/_single/mermaid";
-
-// Markdown headings carry their anchor link from the build. It shows only on
-// an article's own h2-h6, as before; anywhere else it is not rendered.
-.header-mark {
-  display: none;
-}
 
 .single {
   .single-title {
@@ -17,6 +10,16 @@
     line-height: 140%;
   }
 
+  .search-highlight {
+    color: $global-font-color;
+    background-color: rgba(255, 80, 150, 0.8);
+
+    [theme=dark] & {
+      color: #161209;
+      background-color: rgba(255, 210, 100, .8);
+    }
+  }
+
   .single-subtitle {
     margin: .5rem 0;
     font-size: 1.2rem;
@@ -24,11 +27,13 @@
     line-height: 100%;
   }
 
-  // Secondary text: the post meta and the caption of the featured image.
-  .post-meta,
-  .featured-image-caption {
+  .post-meta {
     font-size: .875rem;
     color: $global-font-secondary-color;
+
+    span {
+      display: inline-block;
+    }
 
     [theme=dark] & {
       color: $global-font-secondary-color-dark;
@@ -36,53 +41,24 @@
 
     @include link(false, true);
 
-    // Underline links so they stand apart from the text by more than color.
-    a {
-      text-decoration: underline;
-      text-underline-offset: .2em;
-    }
-  }
-
-  .post-meta {
-    span {
-      display: inline-block;
-
-      // Counts that a script shows once they load, such as those of Waline.
-      &[hidden] {
-        display: none;
-      }
-    }
-
     .author {
       font-size: 1.05rem;
-    }
-
-    // A round crop of the author photo, about the size of the user icon it replaces.
-    .author-avatar {
-      width: 1.25em;
-      height: 1.25em;
-      margin-inline-end: .25em;
-      border-radius: 50%;
-      object-fit: cover;
-      vertical-align: -.25em;
     }
   }
 
   .featured-image {
     margin: .5rem 0 1rem 0;
 
-    // The featured image only, not the images in its caption, such as emoji.
-    > img {
+    img {
       display: block;
-      width: 100%;
+      max-width: 100%;
       height: auto;
       margin: 0 auto;
       overflow: hidden;
     }
 
-    .featured-image-caption {
-      margin-top: .4rem;
-      text-align: center;
+    img.lazyloaded {
+      width: 100%;
     }
   }
 
@@ -137,14 +113,8 @@
     > h4,
     > h5,
     > h6 {
-      > .header-mark {
-        display: inline;
-      }
-
       > .header-mark::before {
         content: "|";
-        // The mark is decoration: keep it out of the heading's accessible name.
-        content: "|" / "";
         margin-right: .3125rem;
         color: $single-link-color;
 
@@ -156,7 +126,6 @@
 
     > h2 > .header-mark::before {
       content: "#";
-      content: "#" / "";
     }
 
     p {
@@ -175,17 +144,6 @@
 
     a {
       @include overflow-wrap(break-word);
-
-      // Underline links so they stand apart from body text by more than color.
-      &:not(.lightgallery, .header-mark) {
-        text-decoration: underline;
-        text-underline-offset: .2em;
-
-        // Inline code is an inline-block, which an ancestor's underline skips.
-        code {
-          text-decoration: inherit;
-        }
-      }
 
       [theme=dark] & b, [theme=dark] & strong {
         color: $single-link-color-dark;
@@ -225,46 +183,8 @@
       overflow-x: auto;
       margin: .625rem 0;
 
-      &:focus-visible {
-        outline: 2px solid $single-link-color;
-        outline-offset: 2px;
-
-        [theme=dark] & {
-          outline-color: $single-link-color-dark;
-        }
-      }
-
       > table {
         margin: 0;
-        max-width: none;
-
-        .table-head-keep {
-          word-break: keep-all;
-        }
-
-        // On phones, a zero-height block strut keeps prose columns readable when
-        // a wide table scrolls, clamped to half the viewport so two-column prose
-        // tables still fit without scrolling.
-        @media only screen and (max-width: 680px) {
-          .table-col-wide::after {
-            content: "";
-            display: block;
-            width: min(11rem, calc(50vw - 3rem));
-            height: 0;
-          }
-        }
-
-        // Inside scrollable tables, undo line-break: anywhere so inline code
-        // breaks only at spaces, hyphens or <wbr> points inserted in table.html.
-        :not(pre) > code {
-          @include line-break(auto);
-          padding: 0 .25rem;
-
-          &.nowrap {
-            max-width: none;
-            white-space: nowrap;
-          }
-        }
       }
 
       &::-webkit-scrollbar {
@@ -303,10 +223,6 @@
         [theme=dark] & {
           border-color: color.adjust($table-thead-color-dark, $lightness: -2%, $space: hsl);
         }
-
-        @media only screen and (max-width: 1280px) {
-          padding: .35rem .5rem;
-        }
       }
     }
 
@@ -327,11 +243,7 @@
         padding: .5rem;
         margin: 0 auto;
         font-size: .875rem;
-        color: $global-font-secondary-color;
-
-        [theme=dark] & {
-          color: $global-font-secondary-color-dark;
-        }
+        color: #969696;
       }
 
       img {
@@ -351,8 +263,7 @@
 
       [theme=dark] & {
         border-left-color: $blockquote-color-dark;
-        // A lighter tint keeps text in nested quotes readable.
-        background-color: rgba($blockquote-color-dark, .12);
+        background-color: rgba($blockquote-color-dark, .2);
       }
     }
 
@@ -365,33 +276,6 @@
 
       p {
         margin: .25rem 0;
-      }
-    }
-
-    // Mark the footnote, or the reference back in the text, that a link just jumped to.
-    // Links take the text color (underlined) so everything stays readable on the tint.
-    .footnotes li:target,
-    sup[id^="fnref"]:target {
-      color: $global-font-color;
-      background-color: $selection-color;
-      outline: 2px solid $single-link-color;
-      outline-offset: 2px;
-      @include border-radius(3px);
-
-      a,
-      a:hover {
-        color: inherit;
-        text-decoration: underline;
-      }
-
-      [theme=dark] & {
-        color: $global-font-color-dark;
-        background-color: rgba($selection-color-dark, .2);
-        outline-color: $single-link-color-dark;
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        animation: footnote-target 1.2s ease-out;
       }
     }
 
@@ -437,7 +321,6 @@
     }
 
     .version {
-      width: auto;
       height: 1.25em;
       vertical-align: text-bottom;
     }
@@ -481,17 +364,4 @@
 
 .lg-toolbar .lg-icon::after {
   color: #999;
-}
-
-// Draw the eye once to the footnote target; skipped when reduced motion is preferred.
-@keyframes footnote-target {
-  from {
-    outline-offset: .5rem;
-    outline-width: 4px;
-  }
-
-  to {
-    outline-offset: 2px;
-    outline-width: 2px;
-  }
 }

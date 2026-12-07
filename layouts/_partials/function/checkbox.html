@@ -1,10 +1,9 @@
-{{- /* Task list checkboxes become icons named by their state */ -}}
 {{- /* Checkbox unchecked */ -}}
 {{- $old := `<input disabled="" type="checkbox">` -}}
-{{- $new := dict "Class" "task-checkbox far fa-square" "Label" (T "taskUnchecked") | partial "plugin/icon.html" -}}
+{{- $new := `<i class="far fa-square" aria-hidden="true"></i>` -}}
 {{- $content := replace . $old $new -}}
 
 {{- /* Checkbox checked */ -}}
 {{- $old = `<input checked="" disabled="" type="checkbox">` -}}
-{{- $new = dict "Class" "task-checkbox far fa-square-check" "Label" (T "taskChecked") | partial "plugin/icon.html" -}}
+{{- $new = `<i class="far fa-check-square" aria-hidden="true"></i>` -}}
 {{- return replace $content $old $new -}}

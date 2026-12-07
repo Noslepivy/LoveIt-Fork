@@ -2,9 +2,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "Перейти до основного вмісту"
-
 [backToTop]
 other = "Повернутися до початку"
 
@@ -45,18 +42,6 @@ other = "Змінити мову"
 
 [switchTheme]
 other = "Змінити тему"
-
-[themeAuto]
-other = "Авто"
-
-[themeLight]
-other = "Світла"
-
-[themeDark]
-other = "Темна"
-
-[menu]
-other = "Меню"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -76,34 +61,6 @@ other = "uk_UA"
 
 [giscusLang]
 other = "uk"
-
-# Waline has no locale for this language, so it uses English
-[walineLang]
-other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Дайте відповідь на {{ .Post }} з облікового запису Mastodon або іншого сервера Федиверсу, щоб залишити коментар."
-
-[mastodonPost]
-other = "цей допис"
-
-[mastodonLoading]
-other = "Завантаження коментарів…"
-
-[mastodonEmpty]
-other = "Коментарів ще немає."
-
-[mastodonError]
-other = "Не вдалося завантажити коментарі."
-
-[mastodonSensitive]
-other = "Делікатний вміст"
-
-[mastodonAttachment]
-other = "Вкладення"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +79,11 @@ other = "Скасувати"
 [noResultsFound]
 other = "Нічого не знайдено"
 
-[searchResults]
-other = "Результати пошуку"
-
-[searchSlashShortcut]
-other = "Відкривати пошук клавішею /"
+[lunrLanguageCode]
+other = "uk"
 
 [copyToClipboard]
 other = "Скопіювати до буфера обміну"
-
-[codeLineNumbers]
-other = "Номери рядків"
-
-[codeWrap]
-other = "Перенесення рядків"
 
 [cookieconsentMessage]
 other = "Цей веб-сайт використовує файли cookie, щоб покращити ваш досвід."
@@ -145,15 +93,6 @@ other = "Зрозуміло!"
 
 [cookieconsentLink]
 other = "Дізнатися більше"
-
-[zoomIn]
-other = "Збільшити"
-
-[zoomOut]
-other = "Зменшити"
-
-[resetZoom]
-other = "Скинути масштаб"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -182,9 +121,6 @@ other = "{{ .Count }} минут"
 [views]
 other = "перегляди"
 
-[comments]
-other = "коментарі"
-
 [author]
 other = "Автор"
 
@@ -194,23 +130,14 @@ other = "Оновлено {{ .Date }}"
 [readMarkdown]
 other = "Читати Markdown"
 
-[originallyPublishedAt]
-other = "Уперше опубліковано на {{ .Link }}"
-
 [back]
 other = "Повернутися"
 
 [home]
 other = "Головна"
 
-[pages]
-other = "Сторінки"
-
 [readMore]
 other = "Детальніше"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -271,14 +198,4 @@ other = "ЗМІНЕНИЙ"
 
 [deleted]
 other = "ВИДАЛЕНИЙ"
-
-[deprecated]
-other = "ЗАСТАРІЛИЙ"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "Позначено"
-
-[taskUnchecked]
-other = "Не позначено"

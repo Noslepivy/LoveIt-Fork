@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "Pular para o conteúdo principal"
-
 [backToTop]
 other = "Voltar ao topo"
 
@@ -46,18 +43,6 @@ other = "Selecione o idioma"
 
 [switchTheme]
 other = "Trocar tema"
-
-[themeAuto]
-other = "Automático"
-
-[themeLight]
-other = "Claro"
-
-[themeDark]
-other = "Escuro"
-
-[menu]
-other = "Menu"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -80,30 +65,6 @@ other = "en"
 
 [walineLang]
 other = "pt-BR"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Responda a {{ .Post }} com uma conta do Mastodon ou de outro servidor do Fediverso para comentar."
-
-[mastodonPost]
-other = "esta publicação"
-
-[mastodonLoading]
-other = "Carregando comentários…"
-
-[mastodonEmpty]
-other = "Ainda não há comentários."
-
-[mastodonError]
-other = "Não foi possível carregar os comentários."
-
-[mastodonSensitive]
-other = "Conteúdo sensível"
-
-[mastodonAttachment]
-other = "Anexo"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +83,14 @@ other = "Cancelar"
 [noResultsFound]
 other = "Nenhum resultado encontrado"
 
-[searchResults]
-other = "Resultados da pesquisa"
+[lunrLanguageCode]
+other = "pt"
 
-[searchSlashShortcut]
-other = "Pressione / para abrir a pesquisa"
+[lunrLanguageLib]
+other = "lib/lunr/lunr.pt.js"
 
 [copyToClipboard]
 other = "Copiar para a área de transferência"
-
-[codeLineNumbers]
-other = "Números de linha"
-
-[codeWrap]
-other = "Quebra de linha"
 
 [cookieconsentMessage]
 other = "Este site usa Cookies para melhorar sua experiência."
@@ -145,15 +100,6 @@ other = "Aceita"
 
 [cookieconsentLink]
 other = "Saber mais"
-
-[zoomIn]
-other = "Aumentar zoom"
-
-[zoomOut]
-other = "Diminuir zoom"
-
-[resetZoom]
-other = "Redefinir zoom"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -182,9 +128,6 @@ other = "{{ .Count }} minutos"
 [views]
 other = "visualizações"
 
-[comments]
-other = "comentários"
-
 [author]
 other = "Autor"
 
@@ -194,23 +137,14 @@ other = "Atualizado em {{ .Date }}"
 [readMarkdown]
 other = "Leia em Markdown"
 
-[originallyPublishedAt]
-other = "Publicado originalmente em {{ .Link }}"
-
 [back]
 other = "Voltar"
 
 [home]
 other = "Home"
 
-[pages]
-other = "Páginas"
-
 [readMore]
 other = "Leia mais"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -271,14 +205,4 @@ other = "ALTERADO"
 
 [deleted]
 other = "EXCLUÍDO"
-
-[deprecated]
-other = "OBSOLETO"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "Marcado"
-
-[taskUnchecked]
-other = "Desmarcado"

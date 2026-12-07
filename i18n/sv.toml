@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ===
-[skipToContent]
-other = "Hoppa till huvudinnehållet"
-
 [backToTop]
 other = "Till toppen"
 
@@ -46,18 +43,6 @@ other = "Välj språk"
 
 [switchTheme]
 other = "Byt tema"
-
-[themeAuto]
-other = "Automatiskt"
-
-[themeLight]
-other = "Ljust"
-
-[themeDark]
-other = "Mörkt"
-
-[menu]
-other = "Meny"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -80,30 +65,6 @@ other = "sv"
 
 [walineLang]
 other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Svara på {{ .Post }} från ett Mastodon-konto eller ett annat Fediverse-konto för att kommentera."
-
-[mastodonPost]
-other = "det här inlägget"
-
-[mastodonLoading]
-other = "Läser in kommentarer…"
-
-[mastodonEmpty]
-other = "Inga kommentarer än."
-
-[mastodonError]
-other = "Kommentarerna kunde inte läsas in."
-
-[mastodonSensitive]
-other = "Känsligt innehåll"
-
-[mastodonAttachment]
-other = "Bilaga"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +83,11 @@ other = "Avbryt"
 [noResultsFound]
 other = "Inga resultat hittades"
 
-[searchResults]
-other = "Sökresultat"
-
-[searchSlashShortcut]
-other = "Tryck på / för att öppna sökningen"
+[lunrLanguageCode]
+other = "sv"
 
 [copyToClipboard]
 other = "Kopiera till urklipp"
-
-[codeLineNumbers]
-other = "Radnummer"
-
-[codeWrap]
-other = "Radbrytning"
 
 [cookieconsentMessage]
 other = "Denna webbplats använder cookies för att förbättra din upplevelse."
@@ -145,15 +97,6 @@ other = "Jag förstår!"
 
 [cookieconsentLink]
 other = "Läs mer"
-
-[zoomIn]
-other = "Zooma in"
-
-[zoomOut]
-other = "Zooma ut"
-
-[resetZoom]
-other = "Återställ zoom"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -182,9 +125,6 @@ other = "{{ .Count }} minuter"
 [views]
 other = "visningar"
 
-[comments]
-other = "kommentarer"
-
 [author]
 other = "Författare"
 
@@ -194,23 +134,14 @@ other = "Uppdaterad {{ .Date }}"
 [readMarkdown]
 other = "Läs Markdown"
 
-[originallyPublishedAt]
-other = "Ursprungligen publicerad på {{ .Link }}"
-
 [back]
 other = "Tillbaka"
 
 [home]
 other = "Hem"
 
-[pages]
-other = "Sidor"
-
 [readMore]
 other = "Läs mer"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -230,9 +161,6 @@ other = "Sammanfattning"
 
 [info]
 other = "Info"
-
-[todo]
-other = "Att göra"
 
 [tip]
 other = "Tips"
@@ -275,10 +203,3 @@ other = "BORTTAGEN"
 [deprecated]
 other = "FÖRÅLDRAD"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "Markerad"
-
-[taskUnchecked]
-other = "Inte markerad"

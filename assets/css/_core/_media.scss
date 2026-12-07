@@ -16,11 +16,15 @@
   }
 
   #header-desktop .header-wrapper {
-    padding-inline-end: 1rem;
+    padding-right: 1rem;
+  }
+
+  .search-dropdown.desktop {
+    right: 1rem;
   }
 }
 
-@media only screen and (max-width: 960px) {
+@media only screen and (max-width: 1032px) {
   #toc-auto {
     display: none;
   }
@@ -34,11 +38,11 @@
   }
 
   #header-desktop .header-wrapper {
-    padding-inline-start: 1rem;
+    padding-left: 1rem;
   }
 }
 
-@media only screen and (max-width: 680px) {
+@media only screen and (max-width: 960px) {
   #header-desktop {
     display: none;
   }

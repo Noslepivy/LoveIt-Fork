@@ -5,16 +5,15 @@ date: {{ .Date }}
 lastmod: {{ .Date }}
 draft: true
 author: ""
+authorLink: ""
 description: ""
 license: ""
 images: []
-canonicalURL: ""
 
 tags: []
 categories: []
 
 featuredImage: ""
-featuredImageCaption: ""
 featuredImagePreview: ""
 
 hiddenFromHomePage: false

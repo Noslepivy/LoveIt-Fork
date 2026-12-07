@@ -1,5 +1,5 @@
 @mixin link($light, $dark) {
-  a, a::before, a::after, .link-like {
+  a, a::before, a::after {
     text-decoration: none;
 
     @if $light {
@@ -18,9 +18,7 @@
   }
 
   a:active,
-  a:hover,
-  .link-like:active,
-  .link-like:hover {
+  a:hover {
     @if $light {
       color: $global-link-hover-color;
     } @else {

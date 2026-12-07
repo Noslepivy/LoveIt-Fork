@@ -1,18 +1,10 @@
-{{- /*
-    The image description is the alt text, as CommonMark defines it: nested images give their
-    own alt text, other tags are dropped and spaces collapsed. An empty one marks a decorative image.
-*/ -}}
-{{- $text := .Text | replaceRE `(?s)<figcaption\b.*?</figcaption>\s*` "" | replaceRE `<img\b(?:[^>"']|"[^"]*"|'[^']*')*?\salt="([^"]*)"(?:[^>"']|"[^"]*"|'[^']*')*>` "$1" | replaceRE `<(?:[^>"']|"[^"]*"|'[^']*')*>` "" | replaceRE `\s+` " " | strings.TrimSpace | safeHTML -}}
-{{- $options := dict "Src" .Destination "Alt" $text "Title" $text "Resources" .Page.Resources -}}
 {{- if .Title -}}
-    {{- /* The image links to the gallery: load lightGallery on this page (layouts/_partials/assets.html). */ -}}
-    {{- .Page.Store.SetInMap "contentAssets" "lightgallery" true -}}
     <figure>
-        {{- dict "Caption" .Title "Linked" true | merge $options | partial "plugin/img.html" -}}
+        {{- dict "Src" .Destination "Title" .Text "Caption" .Title "Linked" true "Resources" .Page.Resources | partial "plugin/img.html" -}}
         <figcaption class="image-caption">
             {{- .Title | safeHTML -}}
         </figcaption>
     </figure>
 {{- else -}}
-    {{- partial "plugin/img.html" $options -}}
+    {{- dict "Src" .Destination "Title" .Text "Resources" .Page.Resources | partial "plugin/img.html" -}}
 {{- end -}}

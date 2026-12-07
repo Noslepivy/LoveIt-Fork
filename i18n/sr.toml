@@ -3,9 +3,6 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
-[skipToContent]
-other = "Пређи на главни садржај"
-
 [backToTop]
 other = "Назад на Врх"
 
@@ -46,18 +43,6 @@ other = "Изабери Језик"
 
 [switchTheme]
 other = "Промени Тему"
-
-[themeAuto]
-other = "Аутоматски"
-
-[themeLight]
-other = "Светла"
-
-[themeDark]
-other = "Тамна"
-
-[menu]
-other = "Мени"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -80,30 +65,6 @@ other = "en"
 
 [walineLang]
 other = "en"
-
-[twikooLang]
-other = "en"
-
-[mastodonPrompt]
-other = "Одговорите на {{ .Post }} са Mastodon налога или другог налога на Федиверсу да бисте коментарисали."
-
-[mastodonPost]
-other = "ову објаву"
-
-[mastodonLoading]
-other = "Учитавање коментара…"
-
-[mastodonEmpty]
-other = "Још нема коментара."
-
-[mastodonError]
-other = "Коментари не могу да се учитају."
-
-[mastodonSensitive]
-other = "Осетљив садржај"
-
-[mastodonAttachment]
-other = "Прилог"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -122,20 +83,11 @@ other = "Поништи"
 [noResultsFound]
 other = "Без резултата"
 
-[searchResults]
-other = "Резултати претраге"
-
-[searchSlashShortcut]
-other = "Отвори претрагу тастером /"
+[lunrLanguageCode]
+other = "sr"
 
 [copyToClipboard]
 other = "Копирај на радну таблу"
-
-[codeLineNumbers]
-other = "Бројеви редова"
-
-[codeWrap]
-other = "Прелом редова"
 
 [cookieconsentMessage]
 other = "Ова веб локација користи Cookies да би побољшала ваше искуство."
@@ -145,15 +97,6 @@ other = "Договорити се"
 
 [cookieconsentLink]
 other = "Сазнајте више"
-
-[zoomIn]
-other = "Увећај"
-
-[zoomOut]
-other = "Умањи"
-
-[resetZoom]
-other = "Поништи увећање"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -182,9 +125,6 @@ other = "{{ .Count }} минута"
 [views]
 other = "прегледа"
 
-[comments]
-other = "коментара"
-
 [author]
 other = "Аутор"
 
@@ -194,23 +134,14 @@ other = "Ажурирано {{ .Date }}"
 [readMarkdown]
 other = "Читај Markdown"
 
-[originallyPublishedAt]
-other = "Првобитно објављено на {{ .Link }}"
-
 [back]
 other = "Назад"
 
 [home]
 other = "Почетна"
 
-[pages]
-other = "Странице"
-
 [readMore]
 other = "Прочитај више"
-
-[readMoreTitle]
-other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -271,14 +202,4 @@ other = "ПРОМЕЊЕНО"
 
 [deleted]
 other = "ОБРИСАНО"
-
-[deprecated]
-other = "ЗАСТАРЕЛО"
 # === shortcodes/version.html ===
-
-# === function/checkbox.html ===
-[taskChecked]
-other = "Означено"
-
-[taskUnchecked]
-other = "Није означено"

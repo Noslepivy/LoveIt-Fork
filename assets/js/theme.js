@@ -1,75 +1,793 @@
-// Entry of the theme script, built by js.Build (layouts/_partials/assets.html) and loaded as
-// a module. The core and the features most pages use (search, code blocks, the TOC) are in
-// this file. Each optional feature is a module of its own under features/, built by
-// layouts/_partials/function/theme-modules.html, which passes their URLs as LOVEIT_MODULES:
-// a page downloads one only when it uses the feature.
-//
-// The features start in this order, which keeps the order the theme has always used: math is
-// typeset before the diagrams are drawn, and the TOC is placed after the content above it is
-// laid out. Only the consent banner, which changes no layout, now starts after the TOC. A feature waits for the modules of the features before it, so the core features
-// that other scripts may expect come first: on a page without optional features before them,
-// they start before the DOMContentLoaded handlers that later scripts (the script shortcode)
-// add, as they did when the theme was a classic script.
-import Theme from './core.js';
-import initSearch from './features/search.js';
-import initCode from './features/code.js';
-import initToc from './features/toc.js';
+import { SearchClient, escapeHTML, highlight } from './search.mjs';
 
-const comment = name => theme => theme.config.comment?.[name];
-
-// Imports the module of an optional feature by its URL in LOVEIT_MODULES, the define that
-// layouts/_partials/assets.html passes to js.Build. A site's own copy of an older assets.html
-// builds this file without it and publishes no module: the feature then fails with this error.
-const optional = name => {
-    if (typeof LOVEIT_MODULES === 'undefined') {
-        throw new Error(`LoveIt: the "${name}" feature needs LOVEIT_MODULES; update the site's own layouts/_partials/assets.html from the theme.`);
+class Util {
+    static forEach(elements, handler) {
+        elements = elements || [];
+        for (let i = 0; i < elements.length; i++) handler(elements[i]);
     }
-    return import(LOVEIT_MODULES[name]);
-};
 
-const features = [
-    { name: 'search', when: theme => theme.config.search && document.getElementById('search-dialog'), load: () => ({ default: initSearch }) },
-    { name: 'code', when: () => document.querySelector('.code-block'), load: () => ({ default: initCode }) },
-    { name: 'gallery', when: theme => theme.config.lightgallery, load: () => optional('gallery') },
-    { name: 'math', when: theme => theme.config.math, load: () => optional('math') },
-    // A site's own layout can draw diagrams with the Mermaid library it loads itself.
-    { name: 'mermaid', when: theme => theme.config.mermaid || (typeof mermaid !== 'undefined' && document.querySelector('.mermaid')), load: () => optional('mermaid') },
-    { name: 'echarts', when: theme => theme.config.echarts, load: () => optional('echarts') },
-    { name: 'typeit', when: theme => theme.config.typeit, load: () => optional('typeit') },
-    { name: 'mapbox', when: theme => theme.config.mapbox, load: () => optional('mapbox') },
-    { name: 'toc', when: () => document.getElementById('TableOfContents'), load: () => ({ default: initToc }) },
-    // The consent banner changes no layout: it starts after the TOC, which then waits for no module of it.
-    { name: 'consent', when: theme => theme.config.cookieconsent, load: () => optional('consent') },
-    { name: 'gitalk', when: comment('gitalk'), load: () => optional('comment/gitalk') },
-    { name: 'valine', when: comment('valine'), load: () => optional('comment/valine') },
-    { name: 'utterances', when: comment('utterances'), load: () => optional('comment/utterances') },
-    { name: 'giscus', when: comment('giscus'), load: () => optional('comment/giscus') },
-    { name: 'waline', when: comment('waline'), load: () => optional('comment/waline') },
-    { name: 'twikoo', when: comment('twikoo'), load: () => optional('comment/twikoo') },
-    { name: 'mastodon', when: comment('mastodon'), load: () => optional('comment/mastodon') },
-    { name: 'comentario', when: comment('comentario'), load: () => optional('comment/comentario') },
-    { name: 'remark42', when: comment('remark42'), load: () => optional('comment/remark42') },
-];
+    static getScrollTop() {
+        return (document.documentElement && document.documentElement.scrollTop) || document.body.scrollTop;
+    }
 
-let started = false;
+    static isMobile() {
+        return window.matchMedia('only screen and (max-width: 960px)').matches;
+    }
+
+    static isTocStatic() {
+        return window.matchMedia('only screen and (max-width: 960px)').matches;
+    }
+
+    static animateCSS(element, animation, reserved, callback) {
+        if (!Array.isArray(animation)) animation = [animation];
+        element.classList.add('animate__animated', ...animation);
+        const handler = () => {
+            element.classList.remove('animate__animated', ...animation);
+            element.removeEventListener('animationend', handler);
+            if (typeof callback === 'function') callback();
+        };
+        if (!reserved) element.addEventListener('animationend', handler, false);
+    }
+}
+
+class Theme {
+    constructor() {
+        this.config = window.config || {};
+        this.data = this.config.data || {};
+        this.isDark = document.body.getAttribute('theme') === 'dark';
+        this.newScrollTop = Util.getScrollTop();
+        this.oldScrollTop = this.newScrollTop;
+        this.scrollEventSet = new Set();
+        this.resizeEventSet = new Set();
+        this.switchThemeEventSet = new Set();
+        this.clickMaskEventSet = new Set();
+        if (window.objectFitImages) objectFitImages();
+    }
+
+    initRaw() {
+        Util.forEach(document.querySelectorAll('[data-raw]'), $raw => {
+            $raw.innerHTML = this.data[$raw.id];
+        });
+    }
+
+    initSVGIcon() {
+        Util.forEach(document.querySelectorAll('[data-svg-src]'), $icon => {
+            fetch($icon.getAttribute('data-svg-src'))
+                .then(response => response.text())
+                .then(svg => {
+                    const $temp = document.createElement('div');
+                    $temp.insertAdjacentHTML('afterbegin', svg);
+                    const $svg = $temp.firstChild;
+                    $svg.setAttribute('data-svg-src', $icon.getAttribute('data-svg-src'));
+                    $svg.classList.add('icon');
+                    const $titleElements = $svg.getElementsByTagName('title');
+                    if ($titleElements.length) $svg.removeChild($titleElements[0]);
+                    $icon.parentElement.replaceChild($svg, $icon);
+                })
+                .catch(err => { console.error(err); });
+        });
+    }
+
+    initTwemoji() {
+        if (this.config.twemoji) twemoji.parse(document.body);
+    }
+
+    initMenuMobile() {
+        const $menuToggleMobile = document.getElementById('menu-toggle-mobile');
+        const $menuMobile = document.getElementById('menu-mobile');
+        $menuToggleMobile.addEventListener('click', () => {
+            document.body.classList.toggle('blur');
+            $menuToggleMobile.classList.toggle('active');
+            $menuMobile.classList.toggle('active');
+        }, false);
+        this._menuMobileOnClickMask = this._menuMobileOnClickMask || (() => {
+            $menuToggleMobile.classList.remove('active');
+            $menuMobile.classList.remove('active');
+        });
+        this.clickMaskEventSet.add(this._menuMobileOnClickMask);
+    }
+
+    initSwitchTheme() {
+        Util.forEach(document.getElementsByClassName('theme-switch'), $themeSwitch => {
+            $themeSwitch.addEventListener('click', () => {
+                const cfgTheme = document.body.getAttribute('cfg-theme');
+                const theme = document.body.getAttribute('theme');
+
+                const themes = ['light' ,'dark'];
+                const newTheme = themes[(themes.indexOf(cfgTheme) + 1) % themes.length];
+
+                this.isDark = newTheme === 'dark' || (newTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                document.body.setAttribute('theme', this.isDark ? 'dark' : 'light');
+                document.body.setAttribute('cfg-theme', newTheme);
+                document.documentElement.setAttribute('theme', this.isDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('cfg-theme', newTheme);
+                document.documentElement.style.colorScheme = this.isDark ? 'dark' : 'light';
+                window.localStorage?.setItem('theme', newTheme);
+                for (let event of this.switchThemeEventSet) event();
+            }, false);
+        });
+    }
+
+    initSearch() {
+        const searchConfig = this.config.search;
+        const isMobile = Util.isMobile();
+        if (!searchConfig || isMobile && this._searchMobileOnce || !isMobile && this._searchDesktopOnce) return;
+
+        const highlightTag = searchConfig.highlightTag ? searchConfig.highlightTag : 'em';
+
+        const suffix = isMobile ? 'mobile' : 'desktop';
+        const $header = document.getElementById(`header-${suffix}`);
+        const $searchInput = document.getElementById(`search-input-${suffix}`);
+        const $searchToggle = document.getElementById(`search-toggle-${suffix}`);
+        const $searchLoading = document.getElementById(`search-loading-${suffix}`);
+        const $searchClear = document.getElementById(`search-clear-${suffix}`);
+        if (isMobile) {
+            this._searchMobileOnce = true;
+            $searchInput.addEventListener('focus', () => {
+                document.body.classList.add('blur');
+                $header.classList.add('open');
+            }, false);
+            document.getElementById('search-cancel-mobile').addEventListener('click', () => {
+                $header.classList.remove('open');
+                document.body.classList.remove('blur');
+                document.getElementById('menu-toggle-mobile').classList.remove('active');
+                document.getElementById('menu-mobile').classList.remove('active');
+                $searchLoading.style.display = 'none';
+                $searchClear.style.display = 'none';
+                this._searchMobile && this._searchMobile.autocomplete.setVal('');
+            }, false);
+            $searchClear.addEventListener('click', () => {
+                $searchClear.style.display = 'none';
+                this._searchMobile && this._searchMobile.autocomplete.setVal('');
+            }, false);
+            this._searchMobileOnClickMask = this._searchMobileOnClickMask || (() => {
+                $header.classList.remove('open');
+                $searchLoading.style.display = 'none';
+                $searchClear.style.display = 'none';
+                this._searchMobile && this._searchMobile.autocomplete.setVal('');
+            });
+            this.clickMaskEventSet.add(this._searchMobileOnClickMask);
+        } else {
+            this._searchDesktopOnce = true;
+            $searchToggle.addEventListener('click', () => {
+                document.body.classList.add('blur');
+                $header.classList.add('open');
+                $searchInput.focus();
+            }, false);
+            $searchClear.addEventListener('click', () => {
+                $searchClear.style.display = 'none';
+                this._searchDesktop && this._searchDesktop.autocomplete.setVal('');
+            }, false);
+            this._searchDesktopOnClickMask = this._searchDesktopOnClickMask || (() => {
+                $header.classList.remove('open');
+                $searchLoading.style.display = 'none';
+                $searchClear.style.display = 'none';
+                this._searchDesktop && this._searchDesktop.autocomplete.setVal('');
+            });
+            this.clickMaskEventSet.add(this._searchDesktopOnClickMask);
+        }
+        let requestId = 0;
+        let searchTimer;
+        $searchInput.addEventListener('input', () => {
+            requestId++;
+            clearTimeout(searchTimer);
+            $searchLoading.style.display = 'none';
+            if ($searchInput.value === '') $searchClear.style.display = 'none';
+            else $searchClear.style.display = 'inline';
+        }, false);
+
+        const initAutosearch = () => {
+            const autosearch = autocomplete(`#search-input-${suffix}`, {
+                hint: false,
+                autoselect: true,
+                dropdownMenuContainer: `#search-dropdown-${suffix}`,
+                clearOnSelected: true,
+                cssClasses: { noPrefix: true },
+                debug: true,
+            }, {
+                name: 'search',
+                source: (query, callback) => {
+                    const id = ++requestId;
+                    clearTimeout(searchTimer);
+                    if (!query.trim()) {
+                        $searchLoading.style.display = 'none';
+                        callback([]);
+                        return;
+                    }
+                    $searchLoading.style.display = 'inline';
+                    $searchClear.style.display = 'none';
+                    searchTimer = setTimeout(async () => {
+                        let results = [];
+                        try {
+                            this._searchClient = this._searchClient || new SearchClient(searchConfig);
+                            results = await this._searchClient.search(query);
+                        } catch (error) {
+                            console.error(error);
+                        }
+                        if (id !== requestId || $searchInput.value !== query) return;
+                        $searchLoading.style.display = 'none';
+                        $searchClear.style.display = 'inline';
+                        callback(results.map(item => {
+                            const searchTerm = item.searchTerm || query;
+                            return {
+                                ...item,
+                                searchQuery: query,
+                                searchTerm,
+                                title: highlight(item.title, searchTerm, highlightTag),
+                                context: highlight(item.context, searchTerm, highlightTag),
+                                date: escapeHTML(item.date || ''),
+                            };
+                        }));
+                    }, 120);
+                },
+                templates: {
+                    suggestion: ({ title, date, context }) => `<div><span class="suggestion-title">${title}</span><span class="suggestion-date">${date}</span></div><div class="suggestion-context">${context}</div>`,
+                    empty: ({ query }) => `<div class="search-empty">${escapeHTML(searchConfig.noResultsFound)}: <span class="search-query">"${escapeHTML(query)}"</span></div>`,
+                    footer: ({}) => {
+                        const searchTypes = {
+                            algolia: { searchType: 'algolia', icon: '<i class="fab fa-algolia" aria-hidden="true"></i>', href: 'https://www.algolia.com/' },
+                            lunr: { searchType: 'Lunr.js', icon: '', href: 'https://lunrjs.com/' },
+                            fuse: { searchType: 'Fuse.js', icon: '', href: 'https://www.fusejs.io/' },
+                            pagefind: { searchType: 'Pagefind', icon: '', href: 'https://pagefind.app/' },
+                        };
+                        const { searchType, icon, href } = searchTypes[searchConfig.type] || searchTypes.lunr;
+                        return `<div class="search-footer">Search by <a href="${href}" rel="noopener noreferrer" target="_blank">${icon} ${searchType}</a></div>`;},
+                },
+            });
+            autosearch.on('autocomplete:selected', (_event, suggestion, _dataset, _context) => {
+                const destination = new URL(suggestion.uri, window.location.href);
+                const searchTerm = suggestion.searchTerm || suggestion.searchQuery;
+                destination.searchParams.set('search', searchTerm);
+                window.location.assign(destination.href);
+            });
+            if (isMobile) this._searchMobile = autosearch;
+            else this._searchDesktop = autosearch;
+        };
+        if (searchConfig.lunrSegmentitURL && !document.getElementById('lunr-segmentit')) {
+            const script = document.createElement('script');
+            script.id = 'lunr-segmentit';
+            script.src = searchConfig.lunrSegmentitURL;
+            script.async = true;
+            if (script.readyState) {
+                script.onreadystatechange = () => {
+                    if (script.readyState === 'loaded' || script.readyState === 'complete'){
+                        script.onreadystatechange = null;
+                        initAutosearch();
+                    }
+                };
+            } else {
+                script.onload = () => {
+                    initAutosearch();
+                };
+            }
+            document.body.appendChild(script);
+        } else initAutosearch();
+    }
+
+    initDetails() {
+        Util.forEach(document.getElementsByClassName('details'), $details => {
+            const $summary = $details.getElementsByClassName('details-summary')[0];
+            $summary.addEventListener('click', () => {
+                $details.classList.toggle('open');
+            }, false);
+        });
+    }
+
+    initLightGallery() {
+        const thumbnailSetting = this.config.lightgalleryThumbnails;
+        const enableThumbnails = typeof thumbnailSetting === 'boolean'
+            ? thumbnailSetting
+            : document.querySelectorAll('#content .lightgallery').length <= 20;
+        if (this.config.lightgallery) lightGallery(document.getElementById('content'), {
+            plugins: enableThumbnails ? [lgThumbnail, lgZoom] : [lgZoom],
+            selector: '.lightgallery',
+            speed: 400,
+            hideBarsDelay: 2000,
+            allowMediaOverlap: true,
+            exThumbImage: 'data-thumbnail',
+            toggleThumb: enableThumbnails,
+            thumbWidth: 80,
+            thumbHeight: '60px',
+            actualSize: false,
+            showZoomInOutIcons: true,
+        });
+    }
+
+    initHighlight() {
+        Util.forEach(document.querySelectorAll('.code-block'), $codeBlock => {
+            const $codeTitle = $codeBlock.querySelector('.code-header > .code-title');
+            if ($codeTitle) {
+                $codeTitle.addEventListener('click', () => {
+                    $codeBlock.classList.toggle('open');
+                }, false);
+            }
+            const $ellipses = $codeBlock.querySelector('.code-header .ellipses');
+            if ($ellipses) {
+                $ellipses.addEventListener('click', () => {
+                    $codeBlock.classList.toggle('open');
+                }, false);
+            }
+            const $copy = $codeBlock.querySelector('.code-header .copy');
+            if ($copy) {
+                const $code = $codeBlock.querySelector('code');
+                $copy.setAttribute('data-clipboard-text', $code.innerText);
+                const clipboard = new ClipboardJS($copy);
+                const $codeLines = $code.querySelectorAll('span.cl');
+                clipboard.on('success', _e => {
+                    if ($codeLines) {
+                        Util.forEach($codeLines, $codeLine => Util.animateCSS($codeLine, 'animate__flash'))
+                    }
+                });
+            }
+        });
+    }
+
+    initHeaderLink() {
+        for (let num = 1; num <= 6; num++) {
+            Util.forEach(document.querySelectorAll('.single .content > h' + num), $header => {
+                $header.classList.add('headerLink');
+                $header.insertAdjacentHTML('afterbegin', `<a href="#${$header.id}" class="header-mark"></a>`);
+            });
+        }
+    }
+
+    initSearchHighlight() {
+        const searchParams = new URLSearchParams(window.location.search);
+        const searchTerm = (searchParams.get('search') || searchParams.get('search-highlight'))?.trim();
+        if (!searchTerm) return;
+
+        const terms = [searchTerm, ...(searchTerm.match(/[\p{L}\p{N}]+/gu) || [])];
+        const containers = document.querySelectorAll('.single-title, #content');
+        for (const term of new Set(terms)) {
+            if (!term) continue;
+            for (const container of containers) {
+                const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+                let textNode;
+                while ((textNode = walker.nextNode())) {
+                    const match = textNode.textContent.match(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu'));
+                    if (!match) continue;
+
+                    const range = document.createRange();
+                    range.setStart(textNode, match.index);
+                    range.setEnd(textNode, match.index + match[0].length);
+                    const mark = document.createElement('mark');
+                    mark.className = 'search-highlight';
+                    range.surroundContents(mark);
+                    mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    return;
+                }
+            }
+        }
+    }
+
+    initToc() {
+        const $tocCore = document.getElementById('TableOfContents');
+        if ($tocCore === null) return;
+        if (document.getElementById('toc-static').getAttribute('data-kept') || Util.isTocStatic()) {
+            const $tocContentStatic = document.getElementById('toc-content-static');
+            if ($tocCore.parentElement !== $tocContentStatic) {
+                $tocCore.parentElement.removeChild($tocCore);
+                $tocContentStatic.appendChild($tocCore);
+            }
+            if (this._tocOnScroll) this.scrollEventSet.delete(this._tocOnScroll);
+        } else {
+            const $tocContentAuto = document.getElementById('toc-content-auto');
+            if ($tocCore.parentElement !== $tocContentAuto) {
+                $tocCore.parentElement.removeChild($tocCore);
+                $tocContentAuto.appendChild($tocCore);
+            }
+            const $toc = document.getElementById('toc-auto');
+            const $page = document.getElementsByClassName('page')[0];
+            const rect = $page.getBoundingClientRect();
+            $toc.style.left = '20px';
+            $toc.style.maxWidth = `${rect.left - 20}px`;
+            $toc.style.visibility = 'visible';
+            const $tocLinkElements = $tocCore.querySelectorAll('a:first-child');
+            const $tocLiElements = $tocCore.getElementsByTagName('li');
+            const $headerLinkElements = document.getElementsByClassName('headerLink');
+            const headerIsFixed = document.body.getAttribute('data-header-desktop') !== 'normal';
+            const headerHeight = document.getElementById('header-desktop').offsetHeight;
+            const TOP_SPACING = 20 + (headerIsFixed ? headerHeight : 0);
+            const minTocTop = $toc.offsetTop;
+            const minScrollTop = minTocTop - TOP_SPACING + (headerIsFixed ? 0 : headerHeight);
+            this._tocOnScroll = this._tocOnScroll || (() => {
+                const footerTop = document.getElementById('post-footer').offsetTop;
+                const maxTocTop = footerTop - $toc.getBoundingClientRect().height;
+                const maxScrollTop = maxTocTop - TOP_SPACING + (headerIsFixed ? 0 : headerHeight);
+                if (this.newScrollTop < minScrollTop) {
+                    $toc.style.position = 'absolute';
+                    $toc.style.top = `${minTocTop}px`;
+                } else if (this.newScrollTop > maxScrollTop) {
+                    $toc.style.position = 'absolute';
+                    $toc.style.top = `${maxTocTop}px`;
+                } else {
+                    $toc.style.position = 'fixed';
+                    $toc.style.top = `${TOP_SPACING}px`;
+                }
+
+                Util.forEach($tocLinkElements, $tocLink => { $tocLink.classList.remove('active'); });
+                Util.forEach($tocLiElements, $tocLi => { $tocLi.classList.remove('has-active'); });
+                const INDEX_SPACING = 20 + (headerIsFixed ? headerHeight : 0);
+                let activeTocIndex = $headerLinkElements.length - 1;
+                for (let i = 0; i < $headerLinkElements.length - 1; i++) {
+                    const thisTop = $headerLinkElements[i].getBoundingClientRect().top;
+                    const nextTop = $headerLinkElements[i + 1].getBoundingClientRect().top;
+                    if ((i === 0 && thisTop > INDEX_SPACING)
+                     || (thisTop <= INDEX_SPACING && nextTop > INDEX_SPACING)) {
+                        activeTocIndex = i;
+                        break;
+                    }
+                }
+                if (activeTocIndex !== -1) {
+                    $tocLinkElements[activeTocIndex].classList.add('active');
+                    let $parent = $tocLinkElements[activeTocIndex].parentElement;
+                    while ($parent !== $tocCore) {
+                        $parent.classList.add('has-active');
+                        $parent = $parent.parentElement.parentElement;
+                    }
+                }
+            });
+            this._tocOnScroll();
+            this.scrollEventSet.add(this._tocOnScroll);
+        }
+    }
+
+    initMath() {
+        if (this.config.math) renderMathInElement(document.body, this.config.math);
+    }
+
+    getMermaidDefinition(element) {
+        if (!element) return null;
+
+        const id = element.id;
+        if (id && this.data && typeof this.data[id] === 'string') {
+            const fromConfig = this.data[id].trim();
+            if (fromConfig.length > 0) return fromConfig;
+        }
+
+        const fromText = element.textContent;
+        if (fromText && fromText.trim().length > 0) {
+            return fromText.trim();
+        }
+
+        return null;
+    }
+
+    initMermaid() {
+        this._mermaidOnSwitchTheme = this._mermaidOnSwitchTheme || (() => {
+            const $mermaidElements = document.getElementsByClassName('mermaid');
+            if (!$mermaidElements.length) return;
+
+            mermaid.initialize({startOnLoad: false, theme: this.isDark ? 'dark' : 'neutral', securityLevel: 'loose'});
+            // Identical diagrams in separately rendered blocks share an element id; the index keeps render ids unique.
+            Array.from($mermaidElements).forEach(($mermaid, index) => {
+                const definition = this.getMermaidDefinition($mermaid);
+                if (!definition) return;
+
+                mermaid
+                    .render(`mermaid-svg-${$mermaid.id}-${index}`, definition)
+                    .then(({ svg }) => {
+                        $mermaid.innerHTML = svg;
+                    })
+                    .catch(err => {
+                        console.error(err);
+                    });
+            });
+        });
+        this.switchThemeEventSet.add(this._mermaidOnSwitchTheme);
+        this._mermaidOnSwitchTheme();
+    }
+
+    initEcharts() {
+        if (this.config.echarts) {
+            echarts.registerTheme('light', this.config.echarts.lightTheme);
+            echarts.registerTheme('dark', this.config.echarts.darkTheme);
+            this._echartsOnSwitchTheme = this._echartsOnSwitchTheme || (() => {
+                this._echartsArr = this._echartsArr || [];
+                for (let i = 0; i < this._echartsArr.length; i++) {
+                    this._echartsArr[i].dispose();
+                }
+                this._echartsArr = [];
+                Util.forEach(document.getElementsByClassName('echarts'), $echarts => {
+                    const chart = echarts.init($echarts, this.isDark ? 'dark' : 'light', {renderer: 'svg'});
+                    chart.setOption(JSON.parse(this.data[$echarts.id]));
+                    this._echartsArr.push(chart);
+                });
+            });
+            this.switchThemeEventSet.add(this._echartsOnSwitchTheme);
+            this._echartsOnSwitchTheme();
+            this._echartsOnResize = this._echartsOnResize || (() => {
+                for (let i = 0; i < this._echartsArr.length; i++) {
+                    this._echartsArr[i].resize();
+                }
+            });
+            this.resizeEventSet.add(this._echartsOnResize);
+        }
+    }
+
+    initMapbox() {
+        if (this.config.mapbox) {
+            mapboxgl.accessToken = this.config.mapbox.accessToken;
+            mapboxgl.setRTLTextPlugin(this.config.mapbox.RTLTextPlugin);
+            this._mapboxArr = this._mapboxArr || [];
+            Util.forEach(document.getElementsByClassName('mapbox'), $mapbox => {
+                const { lng, lat, zoom, lightStyle, darkStyle, marked, navigation, geolocate, scale, fullscreen } = this.data[$mapbox.id];
+                const mapbox = new mapboxgl.Map({
+                    container: $mapbox,
+                    center: [lng, lat],
+                    zoom: zoom,
+                    minZoom: .2,
+                    style: this.isDark ? darkStyle : lightStyle,
+                    attributionControl: false,
+                });
+                if (marked) {
+                    new mapboxgl.Marker().setLngLat([lng, lat]).addTo(mapbox);
+                }
+                if (navigation) {
+                    mapbox.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
+                }
+                if (geolocate) {
+                    mapbox.addControl(new mapboxgl.GeolocateControl({
+                        positionOptions: {
+                            enableHighAccuracy: true,
+                        },
+                        showUserLocation: true,
+                        trackUserLocation: true,
+                    }), 'bottom-right');
+                }
+                if (scale) {
+                    mapbox.addControl(new mapboxgl.ScaleControl());
+                }
+                if (fullscreen) {
+                    mapbox.addControl(new mapboxgl.FullscreenControl());
+                }
+                mapbox.addControl(new MapboxLanguage());
+                this._mapboxArr.push(mapbox);
+            });
+            this._mapboxOnSwitchTheme = this._mapboxOnSwitchTheme || (() => {
+                Util.forEach(this._mapboxArr, mapbox => {
+                    const $mapbox = mapbox.getContainer();
+                    const { lightStyle, darkStyle } = this.data[$mapbox.id];
+                    mapbox.setStyle(this.isDark ? darkStyle : lightStyle);
+                    mapbox.addControl(new MapboxLanguage());
+                });
+            });
+            this.switchThemeEventSet.add(this._mapboxOnSwitchTheme);
+        }
+    }
+
+    initTypeit() {
+        if (this.config.typeit) {
+            const typeitConfig = this.config.typeit;
+            const speed = typeitConfig.speed ? typeitConfig.speed : 100;
+            const cursorSpeed = typeitConfig.cursorSpeed ? typeitConfig.cursorSpeed : 1000;
+            const cursorChar = typeitConfig.cursorChar ? typeitConfig.cursorChar : '|';
+            Object.values(typeitConfig.data).forEach(group => {
+                const typeone = (i) => {
+                    const id = group[i];
+                    new TypeIt(`#${id}`, {
+                        strings: this.data[id],
+                        speed: speed,
+                        lifeLike: true,
+                        cursorSpeed: cursorSpeed,
+                        cursorChar: cursorChar,
+                        waitUntilVisible: true,
+                        afterComplete: instance => {
+                            if (i === group.length - 1) {
+                                if (typeitConfig.duration >= 0) window.setTimeout(() => {
+                                    instance.destroy();
+                                }, typeitConfig.duration);
+                                return;
+                            }
+                            instance.destroy();
+                            typeone(i + 1);
+                        },
+                    }).go();
+                };
+                typeone(0);
+            });
+        }
+    }
+
+    initComment() {
+        if (this.config.comment) {
+            if (this.config.comment.gitalk) {
+                this.config.comment.gitalk.body = decodeURI(window.location.href);
+                const gitalk = new Gitalk(this.config.comment.gitalk);
+                gitalk.render('gitalk');
+            }
+            if (this.config.comment.valine) new Valine(this.config.comment.valine);
+            if (this.config.comment.utterances) {
+                const utterancesConfig = this.config.comment.utterances;
+                const script = document.createElement('script');
+                script.src = 'https://utteranc.es/client.js';
+                script.setAttribute('repo', utterancesConfig.repo);
+                script.setAttribute('issue-term', utterancesConfig.issueTerm);
+                if (utterancesConfig.label) script.setAttribute('label', utterancesConfig.label);
+                script.setAttribute('theme', this.isDark ? utterancesConfig.darkTheme : utterancesConfig.lightTheme);
+                script.crossOrigin = 'anonymous';
+                script.async = true;
+                document.getElementById('utterances').appendChild(script);
+                this._utterancesOnSwitchTheme = this._utterancesOnSwitchTheme || (() => {
+                    const message = {
+                        type: 'set-theme',
+                        theme: this.isDark ? utterancesConfig.darkTheme : utterancesConfig.lightTheme,
+                    };
+                    const iframe = document.querySelector('.utterances-frame');
+                    if (!iframe) return;
+                    iframe.contentWindow.postMessage(message, 'https://utteranc.es');
+                });
+                this.switchThemeEventSet.add(this._utterancesOnSwitchTheme);
+            }
+
+            if (this.config.comment.giscus) {
+                const giscusConfig = this.config.comment.giscus;
+                const giscusScript = document.createElement('script');
+                giscusScript.src = 'https://giscus.app/client.js';
+                giscusScript.setAttribute('data-repo', giscusConfig.repo);
+                giscusScript.setAttribute('data-repo-id', giscusConfig.repoId);
+                giscusScript.setAttribute('data-category', giscusConfig.category);
+                giscusScript.setAttribute('data-category-id', giscusConfig.categoryId);
+                giscusScript.setAttribute('data-lang', giscusConfig.lang);
+                giscusScript.setAttribute('data-mapping', giscusConfig.mapping);
+                giscusScript.setAttribute('data-reactions-enabled', giscusConfig.reactionsEnabled);
+                giscusScript.setAttribute('data-emit-metadata', giscusConfig.emitMetadata);
+                giscusScript.setAttribute('data-input-position', giscusConfig.inputPosition);
+                if (giscusConfig.lazyLoading) giscusScript.setAttribute('data-loading', 'lazy');
+                giscusScript.setAttribute('data-theme', this.isDark ? giscusConfig.darkTheme : giscusConfig.lightTheme);
+                giscusScript.crossOrigin = 'anonymous';
+                giscusScript.async = true;
+                document.getElementById('giscus').appendChild(giscusScript);
+                this._giscusOnSwitchTheme = this._giscusOnSwitchTheme || (() => {
+                    const message = {
+                        setConfig: {
+                            theme: this.isDark ? giscusConfig.darkTheme : giscusConfig.lightTheme,
+                            reactionsEnabled: false,
+                        }
+                    };
+                    const iframe = document.querySelector('iframe.giscus-frame');
+                    if (!iframe) return;
+                    iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+                });
+                this.switchThemeEventSet.add(this._giscusOnSwitchTheme);
+            }
+            if (this.config.comment.waline) Waline.init(this.config.comment.waline);
+        }
+    }
+
+    initCookieconsent() {
+        if (this.config.cookieconsent) cookieconsent.initialise(this.config.cookieconsent);
+    }
+
+    onScroll() {
+        const $headers = [];
+        if (document.body.getAttribute('data-header-desktop') === 'auto') $headers.push(document.getElementById('header-desktop'));
+        if (document.body.getAttribute('data-header-mobile') === 'auto') $headers.push(document.getElementById('header-mobile'));
+        if (document.getElementById('comments')) {
+            const $viewComments = document.getElementById('view-comments');
+            $viewComments.href = `#comments`;
+            $viewComments.parentElement.removeChild($viewComments);
+            document.getElementById('fixed-buttons').appendChild($viewComments);
+        }
+        const $fixedButtons = document.getElementById('fixed-buttons');
+        const ACCURACY = 20, MINIMUM = 100;
+        let scrollFrame;
+        window.addEventListener('scroll', () => {
+            if (scrollFrame) return;
+            scrollFrame = requestAnimationFrame(() => {
+                scrollFrame = null;
+                this.newScrollTop = Util.getScrollTop();
+                const scroll = this.newScrollTop - this.oldScrollTop;
+                const isMobile = Util.isMobile();
+                Util.forEach($headers, $header => {
+                    if (scroll > ACCURACY) {
+                        $header.classList.remove('animate__fadeInDown');
+                        Util.animateCSS($header, ['animate__fadeOutUp', 'animate__faster'], true);
+                    } else if (scroll < - ACCURACY) {
+                        $header.classList.remove('animate__fadeOutUp');
+                        Util.animateCSS($header, ['animate__fadeInDown', 'animate__faster'], true);
+                    }
+                });
+                if (this.newScrollTop > MINIMUM) {
+                    if (isMobile && scroll > ACCURACY) {
+                        $fixedButtons.classList.remove('animate__fadeIn');
+                        Util.animateCSS($fixedButtons, ['animate__fadeOut', 'animate__faster'], true);
+                    } else if (!isMobile || scroll < - ACCURACY) {
+                        $fixedButtons.style.display = 'block';
+                        $fixedButtons.classList.remove('animate__fadeOut');
+                        Util.animateCSS($fixedButtons, ['animate__fadeIn', 'animate__faster'], true);
+                    }
+                } else {
+                    if (!isMobile) {
+                        $fixedButtons.classList.remove('animate__fadeIn');
+                        Util.animateCSS($fixedButtons, ['animate__fadeOut', 'animate__faster'], true);
+                    }
+                    $fixedButtons.style.display = 'none';
+                }
+                for (let event of this.scrollEventSet) event();
+                this.oldScrollTop = this.newScrollTop;
+            });
+        }, { passive: true });
+    }
+
+    onResize() {
+        window.matchMedia('only screen and (max-width: 960px)').addEventListener('change', () => this.initSearch());
+        window.addEventListener('resize', () => {
+            if (!this._resizeTimeout) {
+                this._resizeTimeout = window.setTimeout(() => {
+                    this._resizeTimeout = null;
+                    for (let event of this.resizeEventSet) event();
+                    this.initToc();
+                    this.initSearch();
+                }, 100);
+            }
+        }, false);
+    }
+
+    onClickMask() {
+        document.getElementById('mask').addEventListener('click', () => {
+            for (let event of this.clickMaskEventSet) event();
+            document.body.classList.remove('blur');
+        }, false);
+    }
+
+    initMenuNavigation() {
+        const closeOverlays = () => {
+            for (let event of this.clickMaskEventSet) event();
+            document.body.classList.remove('blur');
+        };
+        window.addEventListener('hashchange', closeOverlays, false);
+        window.addEventListener('popstate', closeOverlays, false);
+        Util.forEach(document.querySelectorAll('#header-desktop .menu a.menu-item, #menu-mobile a.menu-item'), $link => {
+            $link.addEventListener('click', () => {
+                closeOverlays();
+                window.requestAnimationFrame(() => document.body.classList.remove('blur'));
+            }, false);
+        });
+    }
+
+    init() {
+        try {
+            this.initRaw();
+            this.initSearchHighlight();
+            this.initSVGIcon();
+            this.initTwemoji();
+            this.initMenuMobile();
+            this.onClickMask();
+            this.initSwitchTheme();
+            this.initSearch();
+            this.initMenuNavigation();
+            this.onResize();
+            this.onScroll();
+            this.initDetails();
+            this.initLightGallery();
+            this.initHighlight();
+            this.initHeaderLink();
+            this.initMath();
+            this.initMermaid();
+            this.initEcharts();
+            this.initTypeit();
+            this.initMapbox();
+            this.initCookieconsent();
+        } catch (err) {
+            console.error(err);
+        }
+
+        window.setTimeout(() => {
+            this.initToc();
+            this.initComment();
+
+        }, 100);
+    }
+}
+
 const themeInit = () => {
-    if (started) return;
-    started = true;
-    new Theme().init(features);
+    const theme = new Theme();
+    theme.init();
 };
 
-// The theme starts on DOMContentLoaded, like the classic script it used to be: after the
-// deferred scripts and after the handlers of this event that scripts before the theme
-// script added, but before those that later scripts (the script shortcode) added. A module
-// script runs after all of them are added, so the config script registers the theme's
-// handler in its place (layouts/_partials/assets.html). While the document is loading, it
-// sets `loveitStart` to null, calls the function this script stores there on
-// DOMContentLoaded and sets it to true then; it sets it to true at once when it runs later.
-if (window.loveitStart === null) {
-    window.loveitStart = themeInit;
-} else if (window.loveitStart === true || document.readyState !== 'loading') {
+if (document.readyState !== 'loading') {
     themeInit();
 } else {
-    // Without the config script's handler, e.g. a site's own copy of an older assets.html.
     document.addEventListener('DOMContentLoaded', themeInit, false);
 }

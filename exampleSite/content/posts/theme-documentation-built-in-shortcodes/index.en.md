@@ -5,6 +5,7 @@ date: 2020-03-04T16:29:41+08:00
 lastmod: 2020-03-04T16:29:41+08:00
 draft: false
 author: "Dillon"
+authorLink: "https://dillonzq.com"
 description: "Hugo provides multiple built-in shortcodes for author convenience and to keep your markdown content clean."
 images: []
 resources:
@@ -25,7 +26,7 @@ Hugo uses Markdown for its simple content format. However, there are a lot of th
 
 But this happens to be a bad idea. Everyone uses Markdown because it’s pure and simple to read even non-rendered. You should avoid HTML to keep it as simple as possible.
 
-To avoid this limitation, Hugo created [shortcodes](https://gohugo.io/content-management/shortcodes/).
+To avoid this limitations, Hugo created [shortcodes](https://gohugo.io/extras/shortcodes/).
 A shortcode is a simple snippet that can generate reasonable HTML code and conforms to Markdown's design philosophy.
 
 Hugo ships with a set of predefined shortcodes that represent very common usage. These shortcodes are provided for author convenience and to keep your markdown content clean.
@@ -71,9 +72,7 @@ The HTML looks like this:
 
 ## 2 gist
 
-{{< admonition note >}}
-Hugo deprecated its `gist` shortcode in 0.143.0 and removed it in 0.156.0. The theme ships its own (`layouts/_shortcodes/gist.html`), so it keeps working on every supported Hugo version. It only accepts positional parameters: the GitHub user name, the gist ID and an optional file name, in this order. Named parameters are not supported.
-{{< /admonition >}}
+[Documentation of `gist`](https://gohugo.io/shortcodes/gist/)
 
 Example `gist` input:
 
@@ -88,16 +87,12 @@ The rendered output looks like this:
 The HTML looks like this:
 
 ```html
-<script src="https://gist.github.com/spf13/7896402.js"></script>
+<script type="application/javascript" src="https://gist.github.com/spf13/7896402.js"></script>
 ```
 
 ## 3 highlight
 
 [Documentation of `highlight`](https://gohugo.io/shortcodes/highlight/)
-
-{{< admonition note >}}
-The theme overrides this shortcode (`layouts/_shortcodes/highlight.html`). It only accepts positional parameters: the language, and optionally one options string as the second parameter, such as `"lineNos=true,lineNoStart=5"`. {{< version 0.4.2 >}} The theme's `wrap` option is accepted too, see [Code Blocks](../theme-documentation-content#code-blocks). Named parameters are not supported, and the theme's code block rendering is used instead of Hugo's.
-{{< /admonition >}}
 
 Example `highlight` input:
 
@@ -199,6 +194,6 @@ The rendered output looks like this:
 
 [Documentation of `ref`](https://gohugo.io/shortcodes/ref/)
 
-## 10 relref
+## 10  relref
 
 [Documentation of `relref`](https://gohugo.io/shortcodes/relref/)
